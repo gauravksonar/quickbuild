@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useReducedMotion, useScroll, useMotionValue, useSpring, useTransform, useVelocity } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useReducedMotion, useScroll, useMotionValue, useSpring, useTransform } from 'motion/react';
 import Lenis from 'lenis';
 import RotatingText from './reactbits/RotatingText.jsx';
 import BlurText from './reactbits/BlurText.jsx';
@@ -8,7 +8,7 @@ import SpotlightCard from './reactbits/SpotlightCard.jsx';
 import ScrollVelocity from './reactbits/ScrollVelocity.jsx';
 import Magnet from './reactbits/Magnet.jsx';
 import { FAQ, PRICES } from './content.js';
-import { ACCENT, B, BOX, Q, SMALL_B, SMALL_BOX, SMALL_Q } from './logo.js';
+import { ACCENT, B, BOX, Q } from './logo.js';
 
 const ease = [0.22, 1, 0.36, 1];
 const shot = (t, d, k) => `images/previews/${t.id}-${d.key}-${k}.webp`;
@@ -34,7 +34,7 @@ function useTheme() {
   return [theme, flip];
 }
 
-// Cursor: a small breathing logo. Over anything clickable it becomes a turning ring. Clicks throw sparks.
+// Cursor: a small round dot. Over anything clickable it becomes a still ring. Clicks throw sparks. Moving leaves a light trail of them, dragging a fuller one.
 const CLICK = 'a,button,summary,label,select,[role=button]', TYPE = 'input,textarea,[contenteditable=true]';
 // true when the nearest painted background behind the pointer is dark
 function onDark(t) {
@@ -46,26 +46,37 @@ function onDark(t) {
 }
 function Cursor() {
   const x = useMotionValue(-99), y = useMotionValue(-99), sp = { stiffness: 620, damping: 38, mass: 0.5 }, sx = useSpring(x, sp), sy = useSpring(y, sp), seen = useRef(false);
-  const [mode, setMode] = useState('off'), [down, setDown] = useState(false), [dark, setDark] = useState(false), [sparks, setSparks] = useState([]);
-  const lean = useSpring(useTransform(useVelocity(x), [-1800, 1800], [-32, 32]), { stiffness: 260, damping: 20 });
+  const [mode, setMode] = useState('off'), [down, setDown] = useState(false), [dark, setDark] = useState(false), [sparks, setSparks] = useState([]), [trail, setTrail] = useState([]);
   useEffect(() => {
-    const root = document.documentElement; let last, n = 0;
+    const root = document.documentElement; let last, n = 0, from = null;
+    // Adds short lines along the path: two every 30px when moving, three every 20px when dragging
+    const drag = e => {
+      const held = e.buttons > 0 || e.type === 'dragover', gap = held ? 20 : 30;
+      if (!from) { from = { x: e.clientX, y: e.clientY }; return; }
+      const dx = e.clientX - from.x, dy = e.clientY - from.y, far = Math.hypot(dx, dy), steps = Math.min(4, Math.floor(far / gap));
+      if (!steps) return;
+      const a = Math.atan2(dy, dx) * 180 / Math.PI + 90, add = [];
+      for (let i = 1; i <= steps; i++) add.push({ id: ++n, x: from.x + dx * i / steps, y: from.y + dy * i / steps, l: (held ? [-1, 1, 0] : [-1, 1]).map(k => ({ a: a + 180 + k * 48 + Math.random() * 30 - 15, d: (held ? 16 : 12) + Math.random() * (held ? 20 : 12) })) });
+      from = { x: e.clientX, y: e.clientY };
+      setTrail(l => [...l, ...add].slice(-30)); setTimeout(() => setTrail(l => l.filter(k => !add.includes(k))), 700);
+    };
     const at = t => { if (t !== last) { last = t; setDark(onDark(t)); } setMode(!t?.closest ? 'open' : t.closest(TYPE) ? 'type' : t.closest(CLICK) ? 'lock' : 'open'); };
-    const off = () => { seen.current = false; setMode('off'); root.classList.remove('cur'); };
-    const move = e => { if (e.pointerType !== 'mouse') return off(); x.set(e.clientX); y.set(e.clientY); if (!seen.current) { seen.current = true; sx.jump(e.clientX); sy.jump(e.clientY); root.classList.add('cur'); } at(e.target); };
-    const over = e => seen.current && at(e.target), dn = e => { if (e.pointerType !== 'mouse') return; setDown(true); const id = ++n; setSparks(l => [...l.slice(-4), { id, x: e.clientX, y: e.clientY }]); setTimeout(() => setSparks(l => l.filter(k => k.id !== id)), 650); }, up = () => { setDown(false); setTimeout(() => last && setDark(onDark(last)), 350); };
-    const on = [['pointermove', move], ['pointerover', over], ['pointerdown', dn], ['pointerup', up], ['pointercancel', up], ['blur', off]];
+    const off = () => { from = null; seen.current = false; setMode('off'); root.classList.remove('cur'); };
+    const move = e => { if (e.pointerType !== 'mouse') return off(); x.set(e.clientX); y.set(e.clientY); if (!seen.current) { seen.current = true; sx.jump(e.clientX); sy.jump(e.clientY); root.classList.add('cur'); } at(e.target); drag(e); };
+    const over = e => seen.current && at(e.target), dn = e => { if (e.pointerType !== 'mouse') return; from = { x: e.clientX, y: e.clientY }; setDown(true); const id = ++n; setSparks(l => [...l.slice(-4), { id, x: e.clientX, y: e.clientY }]); setTimeout(() => setSparks(l => l.filter(k => k.id !== id)), 650); }, up = () => { from = null; setDown(false); setTimeout(() => last && setDark(onDark(last)), 350); };
+    const on = [['pointermove', move], ['pointerover', over], ['pointerdown', dn], ['pointerup', up], ['pointercancel', up], ['blur', off], ['dragover', drag], ['dragend', up], ['drop', up]];
     on.forEach(([k, f]) => addEventListener(k, f, { passive: true })); root.addEventListener('mouseleave', off);
     return () => { on.forEach(([k, f]) => removeEventListener(k, f)); root.removeEventListener('mouseleave', off); root.classList.remove('cur'); };
   }, []);
   const lock = mode === 'lock', show = mode === 'open' || lock, t = { type: 'spring', stiffness: 460, damping: 24 }, press = down ? 0.78 : 1;
-  const arc = 'M20 5.500a14.500 14.500 0 0 1 13.600 9.500M20 34.500a14.500 14.500 0 0 1-13.600-9.500';
+  const ring = 'M20 5.5a14.5 14.5 0 1 1 0 29a14.5 14.5 0 1 1 0-29z';
   return <div className={'cursor' + (dark ? ' lt' : '')} aria-hidden="true">
     <div style={{ opacity: show ? 1 : 0 }} className="cs">
-      <motion.div style={{ x: sx, y: sy }}><motion.svg className="cr" viewBox="0 0 40 40" initial={false} animate={{ scale: lock ? press : 0.2, opacity: lock ? 1 : 0 }} transition={t}><g><path d={arc} className="co" /><path d={arc} className="ci2" /></g></motion.svg></motion.div>
+      <motion.div style={{ x: sx, y: sy }}><motion.svg className="cr" viewBox="0 0 40 40" initial={false} animate={{ scale: lock ? press : 0.2, opacity: lock ? 1 : 0 }} transition={t}><g><path d={ring} className="co" /><path d={ring} className="ci2" /></g></motion.svg></motion.div>
       <motion.div style={{ x, y }}>
-        <motion.div style={{ rotate: lean }}><motion.svg className="cm" viewBox={SMALL_BOX} initial={false} animate={{ scale: lock ? 0 : press, rotate: lock ? 90 : 0 }} transition={t}><path d={SMALL_Q} className="cq" /><path d={SMALL_B} className="cb" fillRule="evenodd" /></motion.svg></motion.div>
+        <motion.b className="cm" initial={false} animate={{ scale: lock ? 0 : press }} transition={t} />
         <i style={{ scale: lock ? 1 : 0 }} /></motion.div></div>
+    {trail.map(k => <div key={k.id} className="spk trl" style={{ left: k.x, top: k.y }}>{k.l.map((q, j) => <b key={j} style={{ '--a': q.a + 'deg', '--d': -q.d + 'px' }} />)}</div>)}
     {sparks.map(k => <div key={k.id} className="spk" style={{ left: k.x, top: k.y }}>{[0, 1, 2, 3, 4, 5, 6, 7].map(j => <b key={j} style={{ '--a': j * 45 + 22.5 + 'deg' }} />)}</div>)}</div>;
 }
 
@@ -152,10 +163,10 @@ function Prices({ wa, theme }) {
 
 function Product({ wa, still }) {
   const ref = useRef(null), { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] }), s = useSpring(p, { stiffness: 110, damping: 26 });
-  const a = useTransform(s, [0, 0.46], [-20, 0]), b = useTransform(s, [0, 0.46], [66, 0]), la = useTransform(s, [0.2, 0.36], [1, 0]), fin = useTransform(s, [0.38, 0.54], [0, 1]), fy = useTransform(s, [0.38, 0.54], [40, 0]), rot = useTransform(s, [0, 0.46], [-8, 0]);
+  const b = useTransform(s, [0, 0.46], [84, 0]), la = useTransform(s, [0.2, 0.36], [1, 0]), fin = useTransform(s, [0.38, 0.54], [0, 1]), fy = useTransform(s, [0.38, 0.54], [40, 0]), rot = useTransform(s, [0, 0.46], [-8, 0]);
   const [idea, setIdea] = useState('');
   return <section id="product" className={'prod' + (still ? ' flat' : '')} ref={ref}><div className="hold"><div className="w pg">
-    <div className="lock" aria-hidden="true"><motion.svg viewBox={BOX} style={still ? {} : { rotate: rot }}><motion.path fill="currentColor" d={Q} style={still ? {} : { x: b }} /><motion.path fill="currentColor" fillRule="evenodd" d={B} className="h2p" style={still ? {} : { x: a }} /></motion.svg>{!still && <motion.div className="tags" style={{ opacity: la }}><span>Your idea</span><span>Our build</span></motion.div>}</div>
+    <div className="lock" aria-hidden="true"><motion.svg viewBox={BOX} style={still ? {} : { rotate: rot }}><path fill="currentColor" d={Q} /><motion.path fill="currentColor" fillRule="evenodd" d={B} className="h2p" style={still ? {} : { x: b }} /></motion.svg>{!still && <motion.div className="tags" style={{ opacity: la }}><span>Your idea</span><span>Our build</span></motion.div>}</div>
     <motion.div className="ptx" style={still ? {} : { opacity: fin, y: fy }}><h2>Your idea and our implementation. A good fit.</h2><p>You know your customers, the daily mess and the thing that should exist. We bring design, code and the patience to finish. Together that becomes a product people use.</p>
       <form onSubmit={e => { e.preventDefault(); window.open(wa('Hello QuickBuild, I have a product idea: ' + idea.trim()), '_blank', 'noopener'); }}><label htmlFor="idea">Describe it in one line</label><div className="ask"><input id="idea" value={idea} onChange={e => setIdea(e.target.value)} placeholder="An app that helps my tuition class track fees" required /><button className="btn" type="submit">Get a custom quote<Arrow /></button></div></form></motion.div>
   </div></div></section>;
