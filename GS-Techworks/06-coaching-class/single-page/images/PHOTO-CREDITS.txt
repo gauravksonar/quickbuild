@@ -1,0 +1,16 @@
+PHOTOS
+All photos are CC0 (public domain dedication): free to use, change and sell, no credit needed.
+Replace them with photos of the real business before the site goes live.
+
+page-1.webp  "Formulas on an old blackboard (Unsplash).jpg" by Roman Mager roman_lazygeek
+    https://commons.wikimedia.org/wiki/File:Formulas_on_an_old_blackboard_(Unsplash).jpg
+page-2.webp  "Student's homework (Unsplash).jpg" by Aaron Burden aaronburden
+    https://commons.wikimedia.org/wiki/File:Student%27s_homework_(Unsplash).jpg
+page-3.webp  "Old books on bookshelf. (Unsplash).jpg" by Clem Onojeghuo clemono2
+    https://commons.wikimedia.org/wiki/File:Old_books_on_bookshelf._(Unsplash).jpg
+page-4.webp  "Overhead desktop workspace (Unsplash).jpg" by Jeff Sheldon ugmonk
+    https://commons.wikimedia.org/wiki/File:Overhead_desktop_workspace_(Unsplash).jpg
+page-5.webp  "Library Books Bookshelves (Unsplash).jpg" by Davide Cantelli cant89
+    https://commons.wikimedia.org/wiki/File:Library_Books_Bookshelves_(Unsplash).jpg
+page-6.webp  "On the Shelf (Unsplash).jpg" by Jonathan Simcoe jdsimcoe
+    https://commons.wikimedia.org/wiki/File:On_the_Shelf_(Unsplash).jpg

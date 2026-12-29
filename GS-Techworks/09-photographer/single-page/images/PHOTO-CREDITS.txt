@@ -1,0 +1,16 @@
+PHOTOS
+All photos are CC0 (public domain dedication): free to use, change and sell, no credit needed.
+Replace them with photos of the real business before the site goes live.
+
+frame-1.webp  "Kayak on a mountain lake (Unsplash).jpg" by Nitish Meena nitishm
+    https://commons.wikimedia.org/wiki/File:Kayak_on_a_mountain_lake_(Unsplash).jpg
+frame-2.webp  "Tower viewer on a mountain lake (Unsplash).jpg" by Dustin Groh dustingroh
+    https://commons.wikimedia.org/wiki/File:Tower_viewer_on_a_mountain_lake_(Unsplash).jpg
+frame-3.webp  "Red lipstick smile (Unsplash).jpg" by Allef Vinicius seteales
+    https://commons.wikimedia.org/wiki/File:Red_lipstick_smile_(Unsplash).jpg
+frame-4.webp  "New York city center street at night-time (Unsplash).jpg" by Nicolai Berntsen nicolaiberntsen
+    https://commons.wikimedia.org/wiki/File:New_York_city_center_street_at_night-time_(Unsplash).jpg
+frame-5.webp  "Flowers - 1 (Unsplash).jpg" by Maarten Deckers maartendeckers
+    https://commons.wikimedia.org/wiki/File:Flowers_-_1_(Unsplash).jpg
+frame-6.webp  "Buttonhole flowers (Unsplash).jpg" by Tamara Menzi itstamaramenzi
+    https://commons.wikimedia.org/wiki/File:Buttonhole_flowers_(Unsplash).jpg

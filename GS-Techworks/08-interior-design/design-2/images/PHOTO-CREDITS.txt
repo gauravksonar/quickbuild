@@ -1,0 +1,22 @@
+PHOTOS
+All photos are CC0 (public domain dedication): free to use, change and sell, no credit needed.
+Replace them with photos of the real business before the site goes live.
+
+hero.webp  "Interior Living" by Jaros%u0142aw%20Ceborski
+    https://stocksnap.io/photo/interior-living-6SMA09U7Y8
+hero2.webp  "Architecture House" by Medhat Ayad
+    https://stocksnap.io/photo/architecture-house-9QLIF5KSSQ
+p1.webp  "House Interior" by Justin Schüler
+    https://stocksnap.io/photo/house-interior-NF6P1OX124
+p2.webp  "Living Room" by Dan Gold
+    https://stocksnap.io/photo/living-room-BI0P6D3WL9
+p3.webp  "Cozy interior with a sofa (Unsplash).jpg" by Breather breather
+    https://commons.wikimedia.org/wiki/File:Cozy_interior_with_a_sofa_(Unsplash).jpg
+p4.webp  "Sofa Side Table Kentwood (Unsplash).jpg" by Kari Shea karishea
+    https://commons.wikimedia.org/wiki/File:Sofa_Side_Table_Kentwood_(Unsplash).jpg
+p5.webp  "House Home" by Joshua Ness
+    https://stocksnap.io/photo/house-home-CLD6T4J9VZ
+p6.webp  "Interior Design" by Kristin Hardwick
+    https://stocksnap.io/photo/interior-design-HIH67XC5G0
+way.webp  "House Interior" by Tim Wright
+    https://stocksnap.io/photo/house-interior-XCOZ3XTV7M

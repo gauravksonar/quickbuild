@@ -1,0 +1,16 @@
+PHOTOS
+All photos are CC0 (public domain dedication): free to use, change and sell, no credit needed.
+Replace them with photos of the real business before the site goes live.
+
+dish-1.webp  "Delicious gastronomy food"
+    https://www.rawpixel.com/image/6040812/photo-image-public-domain-food-free
+dish-2.webp  "Assam thali 20231220 124640.jpg" by Shyamal L.
+    https://commons.wikimedia.org/wiki/File:Assam_thali_20231220_124640.jpg
+dish-3.webp  "Street food (Unsplash).jpg" by Margo Brodowicz margobr
+    https://commons.wikimedia.org/wiki/File:Street_food_(Unsplash).jpg
+dish-4.webp  "Spicy Indian Curry"
+    https://www.rawpixel.com/image/5970798/spicy-indian-curry
+dish-5.webp  "Food Spice" by Peter Hershey
+    https://stocksnap.io/photo/food-spice-C9X6YWUABJ
+dish-6.webp  "Colorful Spices" by Foodie Girl
+    https://stocksnap.io/photo/colorful-spices-MGEIK1MVQX

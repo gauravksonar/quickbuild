@@ -1,0 +1,24 @@
+PHOTOS
+All photos are CC0 (public domain dedication): free to use, change and sell, no credit needed.
+Replace them with photos of the real business before the site goes live.
+
+w1.webp  "Kayak on a mountain lake (Unsplash).jpg" by Nitish Meena nitishm
+    https://commons.wikimedia.org/wiki/File:Kayak_on_a_mountain_lake_(Unsplash).jpg
+w2.webp  "Red lipstick smile (Unsplash).jpg" by Allef Vinicius seteales
+    https://commons.wikimedia.org/wiki/File:Red_lipstick_smile_(Unsplash).jpg
+w3.webp  "Making the Path (Unsplash).jpg" by Nathan McBride nathan_mcb
+    https://commons.wikimedia.org/wiki/File:Making_the_Path_(Unsplash).jpg
+w4.webp  "Buttonhole flowers (Unsplash).jpg" by Tamara Menzi itstamaramenzi
+    https://commons.wikimedia.org/wiki/File:Buttonhole_flowers_(Unsplash).jpg
+w5.webp  "Tower viewer on a mountain lake (Unsplash).jpg" by Dustin Groh dustingroh
+    https://commons.wikimedia.org/wiki/File:Tower_viewer_on_a_mountain_lake_(Unsplash).jpg
+w6.webp  "Mother Nature, Summer (Unsplash).jpg" by Autumn Goodman auttgood
+    https://commons.wikimedia.org/wiki/File:Mother_Nature,_Summer_(Unsplash).jpg
+w7.webp  "New York city center street at night-time (Unsplash).jpg" by Nicolai Berntsen nicolaiberntsen
+    https://commons.wikimedia.org/wiki/File:New_York_city_center_street_at_night-time_(Unsplash).jpg
+w8.webp  "Flowers 1 (Unsplash).jpg" by Alexandra Gorn alexagorn
+    https://commons.wikimedia.org/wiki/File:Flowers_1_(Unsplash).jpg
+w9.webp  "Smiling woman (Unsplash).jpg" by Allef Vinicius seteales
+    https://commons.wikimedia.org/wiki/File:Smiling_woman_(Unsplash).jpg
+w10.webp  "Red kayaks on a mountain lake (Unsplash).jpg" by Faye Cornish fcornish
+    https://commons.wikimedia.org/wiki/File:Red_kayaks_on_a_mountain_lake_(Unsplash).jpg

@@ -1,0 +1,16 @@
+PHOTOS
+All photos are CC0 (public domain dedication): free to use, change and sell, no credit needed.
+Replace them with photos of the real business before the site goes live.
+
+place-1.webp  "Large mountain lake (Unsplash).jpg" by Robert Magnusson robertmagnusson
+    https://commons.wikimedia.org/wiki/File:Large_mountain_lake_(Unsplash).jpg
+place-2.webp  "Violet flowers on a cliff (Unsplash).jpg" by Tiago Aguiar tiagoaguiar
+    https://commons.wikimedia.org/wiki/File:Violet_flowers_on_a_cliff_(Unsplash).jpg
+place-3.webp  "Adventurous Desert Hikes (Unsplash).jpg" by Rubén Bagüés rubavi78
+    https://commons.wikimedia.org/wiki/File:Adventurous_Desert_Hikes_(Unsplash).jpg
+place-4.webp  "Peaceful mountain lake (Unsplash).jpg" by Héctor J. Rivas hjrc33
+    https://commons.wikimedia.org/wiki/File:Peaceful_mountain_lake_(Unsplash).jpg
+place-5.webp  "Mountain reflection in a lake (Unsplash).jpg" by Gabriel Santiago gabrielssantiago
+    https://commons.wikimedia.org/wiki/File:Mountain_reflection_in_a_lake_(Unsplash).jpg
+place-6.webp  "Desert Dunes (Unsplash).jpg" by Joe Mania joemania
+    https://commons.wikimedia.org/wiki/File:Desert_Dunes_(Unsplash).jpg

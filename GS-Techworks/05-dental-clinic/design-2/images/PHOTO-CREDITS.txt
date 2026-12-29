@@ -1,0 +1,12 @@
+PHOTOS
+All photos are CC0 (public domain dedication): free to use, change and sell, no credit needed.
+Replace them with photos of the real business before the site goes live.
+
+hero.webp  "Chair Dentist" by Daniel Frank
+    https://stocksnap.io/photo/chair-dentist-3J10QN5PTS
+c1.webp  "Smiling woman (Unsplash).jpg" by Allef Vinicius seteales
+    https://commons.wikimedia.org/wiki/File:Smiling_woman_(Unsplash).jpg
+c3.webp  "Smile with Freckles (Unsplash).jpg" by Gabriel Silvério gabrielsilverio
+    https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_(Unsplash).jpg
+visit.webp  "Chair Dentist" by Daniel Frank
+    https://stocksnap.io/photo/chair-dentist-N79O15BH30

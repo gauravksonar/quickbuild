@@ -1,0 +1,10 @@
+/* Business pages and 404. Colours, buttons and header come from home.css. */
+.page header{position:sticky;top:0}.page header .w{justify-content:space-between}
+.page h1{font-size:clamp(2.6rem,6.4vw,6.4rem);letter-spacing:-.06em;max-width:16ch}.page h2{font-size:clamp(2rem,3.8vw,3.6rem);margin-bottom:clamp(26px,3vw,48px)}.page h2.sm{font-size:1.5rem;letter-spacing:-.035em;margin-bottom:14px}
+.page section{padding-block:clamp(60px,7vw,116px)}.page .top{padding-block:clamp(34px,4vw,64px) clamp(30px,3vw,50px)}.page .tight{padding-top:clamp(30px,3vw,50px)}
+.crumb{display:flex;gap:10px;color:var(--mu);margin-bottom:clamp(22px,2.6vw,40px)}.top .lead{margin:24px 0 30px;max-width:58ch}.page .acts{flex-wrap:wrap}
+.grid.two{grid-template-columns:1fr 1fr}.page .pic{aspect-ratio:16/10}.page .pic img{height:100%;object-fit:cover;object-position:top}.lk{display:flex;gap:4px 26px;flex-wrap:wrap;margin-top:6px}
+.needs,.faq{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,48px) clamp(30px,5vw,90px)}.needs p,.faq p,.plans p{color:var(--mu);max-width:58ch;margin-top:10px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:34px clamp(24px,3.4vw,60px)}.plans>div{border-top:1.5px solid var(--ink);padding-top:20px}.plans .cost{color:var(--ink);font-size:2.6rem;font-weight:600;letter-spacing:-.05em;line-height:1.1}.cost small{display:block;font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.5;color:var(--mu);margin-top:6px}.plans ul{margin-top:16px;list-style:disc;padding-left:1.2em}.plans li{padding:4px 0}.note{margin-top:30px}
+.more{columns:4 230px;column-gap:40px}.more a{display:block;padding:10px 0;text-underline-offset:5px}
+@media(max-width:860px){.grid.two,.needs,.faq,.plans{grid-template-columns:1fr}}

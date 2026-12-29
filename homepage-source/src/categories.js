@@ -1,0 +1,186 @@
+// One search page per business type. build-site.mjs turns each entry into site/<slug>/index.html
+// Keep every page specific to its business. Google can ignore pages that only swap the business name.
+//   id: the template folder    title: shown in Google (aim for under 60 characters)    desc: aim for under 155
+//   needs: what this kind of website has to do    faq: [question, answer]
+export const CATEGORIES = [
+  {
+    id: '01-real-estate', slug: 'real-estate-website-design', name: 'Real estate websites',
+    title: 'Real Estate Website Design from ₹499 | GS Techworks',
+    h1: 'Real estate website design',
+    desc: 'Ready-made websites for estate agents and property consultants. Listings, loan calculator and site visit enquiries on WhatsApp. From ₹499.',
+    intro: 'A buyer compares several homes before calling anyone. Your website should show what is available, what it costs each month and how to book a visit.',
+    needs: [
+      ['Listings people can compare', 'Put the locality, size and price next to each photo. A buyer should be able to rule a home in or out without calling you.'],
+      ['The monthly cost', 'Most buyers think in EMIs. The Nivara Homes design has a loan calculator, so the question is answered on your page.'],
+      ['Your fees and your process', 'Say what you charge buyers, sellers and tenants, and who checks the papers. It separates you from an agent who only posts photos.'],
+      ['An easy way to book a visit', 'Ask what the visitor is looking for. The enquiry opens in WhatsApp with their details filled in, ready to send to you.'],
+    ],
+    faq: [
+      ['Should I choose a single page or multiple pages?', 'A single page is enough for a few homes at a time. The six-page version has separate pages for listings, one property in detail, services, about and contact, which suits an agency with more to show.'],
+      ['How do I add a new property?', 'Copy an existing listing in the HTML file, then change the words and the photo. If you would rather not edit files, choose done for you.'],
+      ['Does the website update from a property portal?', 'No. These designs do not connect to property portals. A connected listing system is custom work, and we quote for it separately.'],
+    ],
+  },
+  {
+    id: '02-restaurant', slug: 'restaurant-website-design', name: 'Restaurant websites',
+    title: 'Restaurant Website Design from ₹499 | GS Techworks',
+    h1: 'Restaurant website design',
+    desc: 'Ready-made restaurant websites with a readable menu, photos, timings and table requests on WhatsApp. See two live designs, from ₹499.',
+    intro: 'People open a restaurant website hungry and on a phone. They want the menu, the timings and the way to a table, in that order.',
+    needs: [
+      ['A menu that is real text', 'A photo of a printed menu is hard to read on a phone, and search engines read text more reliably. Both designs set out dishes as text.'],
+      ['One dish worth travelling for', 'Lead with what you are known for. Tamba Kitchen opens with a thali you can turn to see each dish.'],
+      ['Timings that match the kitchen', 'If thalis are served only at lunch, say so beside them. It saves a wasted trip and an awkward conversation.'],
+      ['Table and party requests', 'Guests send the date and number of people to your WhatsApp. You confirm in the same chat.'],
+    ],
+    faq: [
+      ['Can customers order and pay online?', 'Not in the ready-made designs. They take table requests and enquiries on WhatsApp. Online ordering with payment is custom product development.'],
+      ['Can I change the menu myself?', 'Yes. Dish names and prices are plain words in the HTML file, and the guide shows where to edit.'],
+      ['Which design suits a small cafe or mess?', 'Tamba Kitchen is bright and starts with the food, so it suits everyday places. Saffron Lane is darker and slower, and suits an evening restaurant.'],
+    ],
+  },
+  {
+    id: '03-salon-spa', slug: 'salon-website-design', name: 'Salon and spa websites',
+    title: 'Salon and Spa Website Design from ₹499 | GS Techworks',
+    h1: 'Salon and spa website design',
+    desc: 'Ready-made salon and spa websites with a clear price list, bridal packages and booking requests on WhatsApp. See two live designs, from ₹499.',
+    intro: 'A new client wants to know what a visit costs and whether your work suits them. A clear price list and a few honest photos do most of that job.',
+    needs: [
+      ['Prices before the phone call', 'List services with a price or a starting price. People who already know the cost ask better questions.'],
+      ['A total they can build', 'In the Resham Studio design, visitors pick services and see the total change before they send a request.'],
+      ['Bridal work on its own', 'Trials, the wedding day and family bookings need more planning than a haircut. Give them their own section.'],
+      ['The feeling of the room', 'For a spa, calm matters as much as the service list. Noor Atelier uses large photos and slow movement to show it.'],
+    ],
+    faq: [
+      ['Does it include a live booking calendar?', 'No. Clients send a request on WhatsApp and you confirm the time. A calendar with live slots is custom work.'],
+      ['Can I use photos of my own clients?', 'Yes, with their permission. Your own work is more convincing than the sample photos, so replace those first.'],
+      ['Is it suitable for a home salon?', 'Yes. Remove the sections you do not need and put your area and timings near the top.'],
+    ],
+  },
+  {
+    id: '04-gym', slug: 'gym-website-design', name: 'Gym websites',
+    title: 'Gym Website Design from ₹499 | GS Techworks',
+    h1: 'Gym and fitness website design',
+    desc: 'Ready-made gym websites with a class timetable, membership plans and trial requests on WhatsApp. See two live designs, from ₹499.',
+    intro: 'Someone looking for a gym is checking three things: the fees, the timings and whether they will feel out of place. Answer all three before you ask them to join.',
+    needs: [
+      ['Fees in the open', 'Show day, monthly and yearly plans side by side. Hidden fees send people to the next gym on the list.'],
+      ['A week they can plan around', 'The Loha Gym design has a weekly class list, so a visitor can see whether you fit around work.'],
+      ['Help for beginners', 'Volt Athletics has a plan finder that takes two taps. It gives a first-timer somewhere to start.'],
+      ['A trial with no pressure', 'Make the free or paid trial the main button. The request comes to your WhatsApp.'],
+    ],
+    faq: [
+      ['Can members pay fees on the website?', 'Not in the ready-made designs. Payments, member logins and attendance need custom product development.'],
+      ['Can I use it for a yoga or dance studio?', 'Yes. Change the classes, photos and colours. The timetable and plans work the same way.'],
+      ['How do I change the timetable?', 'Edit the class names and times in the HTML file. In the done for you option, we enter your first timetable.'],
+    ],
+  },
+  {
+    id: '05-dental-clinic', slug: 'dental-clinic-website-design', name: 'Dental clinic websites',
+    title: 'Dental Clinic Website Design from ₹499 | GS Techworks',
+    h1: 'Dental clinic website design',
+    desc: 'Ready-made dental clinic websites that explain treatments, show prices and take visit requests on WhatsApp. See two live designs, from ₹499.',
+    intro: 'Most patients arrive at a dental website with a sore tooth or a worry. Plain words, visible prices and a quick way to ask for a visit help them decide.',
+    needs: [
+      ['Start from the problem', 'Patients know where it hurts, not what the treatment is called. In the Haste Dental design they tap a tooth to see its treatment and price.'],
+      ['Explain the first visit', 'Describe what happens from the form to the written plan. Knowing the steps makes the visit less frightening.'],
+      ['Prices without surprises', 'Give a price or a range for common treatments, and say what can change it.'],
+      ['A fast visit request', 'Clearline Dental puts visit times on the first screen. You keep those times up to date and confirm each visit on WhatsApp.'],
+    ],
+    faq: [
+      ['Are the free times connected to my appointment system?', 'No. They are text that you edit. Connecting to a live appointment system is custom work.'],
+      ['Can I use it for another kind of clinic?', 'Clearline Dental adapts most easily, because its layout is not built around teeth. You would replace the treatments, prices and photos.'],
+      ['Is the treatment information ready to publish?', 'No. All treatments, prices and reviews are samples. A qualified person at your clinic should check every medical statement first.'],
+    ],
+  },
+  {
+    id: '06-coaching-class', slug: 'coaching-class-website-design', name: 'Coaching class websites',
+    title: 'Coaching Class Website Design from ₹499 | GS Techworks',
+    h1: 'Coaching class website design',
+    desc: 'Ready-made websites for tuition and coaching classes. Batches, fees and demo class requests on WhatsApp. See two live designs, from ₹499.',
+    intro: 'Parents choose a class and students have to like it. The website has to give parents the batch, fees and timings, and give students a reason to come to the demo.',
+    needs: [
+      ['Batches by class and subject', 'Northstar Academy has a batch finder, so a parent of a class 10 student sees only what applies to them.'],
+      ['A taste of the teaching', 'Pencil Point Classes opens with a drawn graph and a daily question. It shows how you explain, which a list of toppers cannot.'],
+      ['Fees and batch size', 'Say how many students share a teacher and what the term costs. Parents will ask both.'],
+      ['One step to a demo class', 'The form collects the class and subject, then opens WhatsApp with the message ready to send.'],
+    ],
+    faq: [
+      ['Can students log in for notes and tests?', 'Not in the ready-made designs. Student logins, tests and fee tracking are custom product development.'],
+      ['Can I publish results and student photos?', 'Yes, if they are real and you have permission. For students under 18, ask a parent.'],
+      ['Does it work for one home tutor?', 'Yes. Keep one or two batches, remove the rest and write about how you teach.'],
+    ],
+  },
+  {
+    id: '07-travel-agency', slug: 'travel-agency-website-design', name: 'Travel agency websites',
+    title: 'Travel Agency Website Design from ₹499 | GS Techworks',
+    h1: 'Travel agency website design',
+    desc: 'Ready-made travel agency websites with trips by month, clear inclusions and enquiries on WhatsApp. See two live designs, from ₹499.',
+    intro: 'Travellers usually know when they are free before they know where to go. A good travel website starts there, then makes the cost and the plan easy to understand.',
+    needs: [
+      ['Trips by month', 'Door Desh Trips asks which month the visitor is free and shows the trips that fit.'],
+      ['What the price includes', 'List stay, meals, transport and permits, and say what is extra. Clear inclusions prevent most arguments later.'],
+      ['A real day, hour by hour', 'One sample day tells people more about the pace of a trip than a long list of sights.'],
+      ['Photos with room to breathe', 'Far and Slow fills the screen with one landscape at a time, which suits a company selling fewer, slower trips.'],
+    ],
+    faq: [
+      ['Can customers book and pay on the website?', 'The ready-made designs take enquiries on WhatsApp. Live availability and payment are custom product development.'],
+      ['Can I offer group trips and private trips?', 'Yes. Both designs have sections for joining a group, a private trip and a plan-only service.'],
+      ['How do I update trips each season?', 'Change the trip names, dates, prices and photos in the HTML file. The design stays the same.'],
+    ],
+  },
+  {
+    id: '08-interior-design', slug: 'interior-designer-website-design', name: 'Interior designer websites',
+    title: 'Interior Designer Website Design from ₹499 | GS Techworks',
+    h1: 'Interior designer website design',
+    desc: 'Ready-made websites for interior designers and studios. Project photos, cost estimates and enquiries on WhatsApp. Two live designs, from ₹499.',
+    intro: 'Clients look at your rooms first and ask about cost second. Show finished work at a generous size, then give an honest idea of what a project might cost.',
+    needs: [
+      ['Rooms, not thumbnails', 'Studio Vasa lets large photos slide past one at a time, so each project gets proper attention.'],
+      ['A rough budget early', 'Both designs include a cost estimate. It helps clients arrive with realistic numbers.'],
+      ['Something to play with', 'In Aangan Interiors, visitors repaint the wall, sofa, floor and lamp. It starts a conversation about colour.'],
+      ['How you charge', 'Separate a colour visit, one room and a whole home. Small jobs often lead to larger ones.'],
+    ],
+    faq: [
+      ['Can I change the rates in the estimate?', 'Yes, and you should before publishing, because the sample rates are not market prices. In the done for you option, we enter the rates you give us.'],
+      ['How many projects should I show?', 'A few strong ones are enough. Choose rooms like the work you want more of.'],
+      ['Will large photos make the website slow?', 'They can if you upload them straight from a camera. Resize them to about 1200 by 900 pixels first, as the guide suggests.'],
+    ],
+  },
+  {
+    id: '09-photographer', slug: 'photographer-website-design', name: 'Photographer websites',
+    title: 'Photographer Website Design from ₹499 | GS Techworks',
+    h1: 'Photographer website design',
+    desc: 'Ready-made photographer websites that show your work, packages and date enquiries on WhatsApp. See two live designs, from ₹499.',
+    intro: 'Social media shows your latest pictures. A website shows your best ones, what you charge and whether a date is worth asking about.',
+    needs: [
+      ['A tight selection', 'Pick the pictures you want to be hired for. Ten strong frames say more than a hundred similar ones.'],
+      ['Design that suits your style', 'Kshan Studio has a working lens aperture and film strips. North Light lets photographs drift behind very large letters.'],
+      ['Packages by type of shoot', 'Portraits, weddings and brand work take different time and money. List them separately.'],
+      ['Check a date', 'The first question is usually whether you are free. The form sends the date and type of shoot to your WhatsApp.'],
+    ],
+    faq: [
+      ['Can clients download their photos from the website?', 'No. Private client galleries are not part of these designs. You can link to the gallery service you already use.'],
+      ['Can I stop people from saving my pictures?', 'Not completely. Any picture shown on a website can be copied. Upload smaller versions and add a watermark if it worries you.'],
+      ['Can I use it for videography?', 'Yes. You can replace the wording and link to your films. Adding video players to the page would be extra work.'],
+    ],
+  },
+  {
+    id: '10-developer-portfolio', slug: 'developer-portfolio-website', name: 'Developer portfolio websites',
+    title: 'Developer Portfolio Website from ₹499 | GS Techworks',
+    h1: 'Developer portfolio websites',
+    desc: 'Ready-made portfolio websites for developers, students and freelancers. Projects, experience and contact in one place. Two live designs, from ₹499.',
+    intro: 'A recruiter or client may give your portfolio a minute. Put your best project, your part in it and a way to contact you where they will be seen.',
+    needs: [
+      ['Projects with a point', 'Say what the project does, who uses it and what you built. A screenshot and a working link help more than a list of tools.'],
+      ['A design people remember', 'Design 1 is a desktop with draggable windows and a console. Design 2 is a dark grid where projects stack as you scroll.'],
+      ['Experience that is easy to scan', 'Keep each role or course to a few lines. The full story can stay in your CV.'],
+      ['A direct way to reach you', 'Make it clear whether you want a job, freelance work or both. Messages open in WhatsApp.'],
+    ],
+    faq: [
+      ['Can I host it free on GitHub Pages?', 'Yes. The designs are plain HTML, CSS and JavaScript, so there is no server to run.'],
+      ['Which framework does it use?', 'None. You can edit the files directly, without a build step.'],
+      ['Is it suitable for a fresher?', 'Yes. Replace the work section with college projects, internships or things you built for yourself.'],
+    ],
+  },
+];

@@ -1,0 +1,12 @@
+PHOTOS
+All photos are CC0 (public domain dedication): free to use, change and sell, no credit needed.
+Replace them with photos of the real business before the site goes live.
+
+hero.webp  "Formulas on an old blackboard (Unsplash).jpg" by Roman Mager roman_lazygeek
+    https://commons.wikimedia.org/wiki/File:Formulas_on_an_old_blackboard_(Unsplash).jpg
+w1.webp  "Student's homework (Unsplash).jpg" by Aaron Burden aaronburden
+    https://commons.wikimedia.org/wiki/File:Student%27s_homework_(Unsplash).jpg
+w2.webp  "Bible Study (Unsplash).jpg" by Ben White benwhitephotography
+    https://commons.wikimedia.org/wiki/File:Bible_Study_(Unsplash).jpg
+w3.webp  "Old books on bookshelf. (Unsplash).jpg" by Clem Onojeghuo clemono2
+    https://commons.wikimedia.org/wiki/File:Old_books_on_bookshelf._(Unsplash).jpg

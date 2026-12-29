@@ -1,0 +1,22 @@
+PHOTOS
+All photos are CC0 (public domain dedication): free to use, change and sell, no credit needed.
+Replace them with photos of the real business before the site goes live.
+
+hero.webp  "Free Indian traditional cuisine top"
+    https://www.rawpixel.com/image/5922213/photo-image-public-domain-food-free
+m1.webp  "Spicy Indian Curry"
+    https://www.rawpixel.com/image/5970798/spicy-indian-curry
+m2.webp  "Delicious gastronomy food"
+    https://www.rawpixel.com/image/6040812/photo-image-public-domain-food-free
+m3.webp  "A vibrant display of Indian food showcasing a soft Nan bread with a small bowl of tomato sauce and chicken curry, placed on a table with two empty white plates." by appealdahal
+    https://wordpress.org/photos/photo/316693e060/
+m4.webp  "Curry Vegetables" by U.S. Department of Agriculture
+    https://www.rawpixel.com/image/8735016/curry-vegetables
+m5.webp  "Traditional Bengali Thali 8.jpg" by Pallabbanerjee89
+    https://commons.wikimedia.org/wiki/File:Traditional_Bengali_Thali_8.jpg
+k1.webp  "Colorful Spices" by Foodie Girl
+    https://stocksnap.io/photo/colorful-spices-0XJAC8WFT0
+k2.webp  "Street food (Unsplash).jpg" by Margo Brodowicz margobr
+    https://commons.wikimedia.org/wiki/File:Street_food_(Unsplash).jpg
+k3.webp  "Garlic Spice" by Foodie Girl
+    https://stocksnap.io/photo/garlic-spice-AGRMVP0ADI
