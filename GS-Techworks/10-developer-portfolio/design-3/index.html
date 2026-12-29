@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aarav Mehta | Full stack developer</title>
+<meta name="description" content="Developer portfolio with 3D cubes: projects to try, experience, skills and a way to reach me.">
+<meta name="theme-color" content="#0c0e1c">
+<link rel="icon" href="images/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+<script>if(window.WebGLRenderingContext)document.documentElement.classList.add('cubed') // the cubes draw the portrait, so the still picture stays hidden</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="top"><a class="brand" href="#top" data-s="name">Aarav Mehta</a><p id="clock">Pune</p></header>
+<nav class="dock" data-skin="ink" aria-label="Main"><span class="marker" aria-hidden="true"></span><a href="#top">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+
+<main id="main">
+<!-- data-mood sets the accent colour (ink, sky, coral). data-shape sets what the cubes build. -->
+<section class="hero" id="top" data-mood="ink" data-shape="name">
+<div class="name-spot" aria-hidden="true"></div>
+<h1><span class="l1">Full Stack</span> <span class="l2">Web Developer</span></h1>
+<div class="hero-side"><p class="lead">I build web apps that small teams rely on every day, and the services that keep them running.</p>
+<div class="actions"><a class="btn primary" data-link="resume" href="resume.pdf" download>Download resume</a><a class="btn" href="#projects">See the work</a></div></div>
+<div class="portrait"><img src="images/portrait.webp" width="960" height="960" alt="Portrait drawn with small cubes"></div>
+</section>
+
+<section class="statement" data-mood="ink" data-shape="wave"><p>I like the unglamorous parts too: the slow query, the odd edge case, the form that has to work on a train.</p></section>
+
+<!-- Numbers can use digits and + . % -->
+<section class="facts" data-mood="ink" aria-label="In numbers">
+<div class="fact"><b class="tiles">7+</b><p>years of building for the web</p></div>
+<div class="fact"><b class="tiles">24</b><p>projects shipped, from shops to dashboards</p></div>
+<div class="fact"><b class="tiles">5</b><p>people on the team I lead</p></div>
+<div class="fact"><b class="tiles">8.6</b><p>CGPA out of 10, B.E. in Computer Engineering</p></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="strip"><span>React</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span></div></div>
+
+<section class="projects" id="projects" data-mood="sky" data-shape="ring">
+<h2 class="giant">Selected work</h2>
+
+<article class="work"><div class="sheet" data-skin="ink">
+<div class="about-work"><h3>Packwise</h3>
+<dl class="notes"><div><dt>Problem</dt><dd>Something always gets left at home, and it is never the same thing twice.</dd></div><div><dt>What I built</dt><dd>A packing planner that knows the trip, counts what is in the bag and says what to pack next.</dd></div><div><dt>Result</dt><dd>A sample project. Say here what changed for the people who use yours.</dd></div></dl>
+<p class="stack">React, TypeScript, Node.js, PostgreSQL</p></div>
+<div class="demo"><div class="tabs" id="roles" role="group" aria-label="Trip"></div>
+<div id="rows"></div>
+<div class="score"><strong id="ready">0%</strong><div><p>Bag packed</p><div class="bar"><b id="readybar"></b></div><p id="gap" aria-live="polite"></p></div></div>
+<p class="note">Try it: click a block to change how many you need.</p></div>
+</div></article>
+
+<article class="work"><div class="sheet" data-skin="coral">
+<div class="about-work"><h3>Dabba Route</h3>
+<dl class="notes"><div><dt>Problem</dt><dd>A tiffin service planned forty lunch deliveries on paper, every single morning.</dd></div><div><dt>What I built</dt><dd>The rider app, the kitchen screen and the service that puts the stops in order.</dd></div><div><dt>Result</dt><dd>A sample project. A number works well here: time saved, errors avoided, orders handled.</dd></div></dl>
+<p class="stack">React, Node.js, Express, PostgreSQL, Redis</p></div>
+<div class="flow"><div><h4>Interface</h4><p>A rider app and a kitchen screen that share one set of components</p></div><i aria-hidden="true"></i><div><h4>Services</h4><p>A small API that sorts the stops and sends updates as they happen</p></div><i aria-hidden="true"></i><div><h4>Data</h4><p>PostgreSQL for orders, Redis for where each rider is right now</p></div></div>
+</div></article>
+
+<article class="work"><div class="sheet" data-skin="sky">
+<div class="about-work"><h3>One website, four audiences</h3>
+<dl class="notes"><div><dt>Problem</dt><dd>A tea garden needed one home page for shoppers, search engines and its own staff.</dd></div><div><dt>What I built</dt><dd>The whole Nila Tea website, from the first sketch to the order emails.</dd></div><div><dt>Result</dt><dd>A sample project. Press the buttons to see the page as each reader does.</dd></div></dl>
+<div class="readers" id="readers" role="group" aria-label="View the page as">
+<button type="button" data-view="visitor" aria-pressed="true">Visitor <span>Animation</span></button>
+<button type="button" data-view="reader" aria-pressed="false">Screen reader <span>Accessibility</span></button>
+<button type="button" data-view="search" aria-pressed="false">Search engine <span>SEO</span></button>
+<button type="button" data-view="team" aria-pressed="false">The owner <span>Orders and visits</span></button>
+</div>
+<a class="textlink" href="https://example.com" target="_blank" rel="noopener" data-cursor="Open">Open the website ↗</a></div>
+<div class="lens-view" id="views">
+<div data-view="visitor">
+<p class="caption">Sees a promise, one word landing at a time</p>
+<p class="promise"><span>Picked</span> <span>on</span> <span>Monday.</span> <span>In</span> <span>your</span> <span>cup</span> <span>by</span> <span class="hot">Friday</span></p>
+</div>
+<div data-view="reader" hidden>
+<p class="caption">Hears a clear order, with every control named</p>
+<ol class="lines"><li><b>banner</b></li><li><b>link</b> Nila Tea</li><li><b>button</b> Menu</li><li><b>link</b> Basket, 2 items</li><li><b>main</b></li><li class="hot"><b>heading 1</b> Picked on Monday. In your cup by Friday</li><li><b>button</b> Shop teas</li><li><b>link</b> Visit the garden</li></ol>
+</div>
+<div data-view="search" hidden>
+<p class="caption">Finds a title, a summary and data it can trust</p>
+<div class="result"><small>https://example.com</small><strong>Nila Tea | Fresh tea from one garden</strong><p>Small batches of green, white and black tea, packed at the garden and sent the same week.</p></div>
+<ul class="checks"><li>Canonical URL</li><li>XML sitemap</li><li>Structured data</li><li>Social share card</li></ul>
+</div>
+<div data-view="team" hidden>
+<p class="caption">Learns what sold, and who came back</p>
+<ol class="steps"><li>Page viewed</li><li>Tea chosen</li><li>Basket paid</li><li class="hot">Order packed</li></ol>
+<p class="note">An example journey, not real visitor data.</p>
+</div>
+</div>
+</div></article>
+
+<article class="work"><div class="sheet" data-skin="ink">
+<div class="about-work"><h3>Leaf Reader</h3>
+<dl class="notes"><div><dt>Problem</dt><dd>By the time a farmer can see that a leaf is sick, the next plant has it too.</dd></div><div><dt>What I built</dt><dd>A phone app that compares the texture of a leaf with healthy ones, even without a signal.</dd></div><div><dt>Result</dt><dd>A sample project. Link to a paper, a talk or the code if you have one.</dd></div></dl>
+<p class="stack">Python, OpenCV, React Native</p>
+<a class="textlink" href="https://example.com" target="_blank" rel="noopener" data-cursor="Read">Read how it works ↗</a></div>
+<div class="lbp"><div class="pixels" id="pixels"></div><div class="lbp-out"><p>Pattern</p><code id="bits"></code><strong id="code"></strong></div>
+<p class="note">Each neighbour as bright as the centre, or brighter, gives 1; darker gives 0. Clockwise from the top left, eight bits describe the texture. Click a pixel to change it.</p></div>
+</div></article>
+</section>
+
+<section class="ai" data-mood="ink" data-shape="helix">
+<h2 class="giant">How a project runs</h2>
+<div class="ai-row"><h3>Listen</h3><p>One call and one page of notes, so we both know what the first version has to do.</p></div>
+<div class="ai-row"><h3>Build</h3><p>Small pieces, online from the first week, so you can click instead of imagine.</p></div>
+<div class="ai-row"><h3>Look after</h3><p>Tests, backups and plain notes, so the next person can pick it up without calling me.</p></div>
+</section>
+
+<section class="career" id="experience" data-mood="ink" data-shape="stairs">
+<div class="track"><h2 class="giant">Every year, a step up</h2>
+<div class="job"><time>2017</time><h3>Web Design Trainee</h3><p>Sample studio, Nashik<br>May – Jul 2017</p></div>
+<div class="job"><time>2019</time><h3>Junior Developer</h3><p>Sample agency, Nashik<br>Jun 2019 – Mar 2021</p><p>Small business websites with HTML, CSS and PHP. Eleven of them are still online.</p></div>
+<div class="job"><time>2021</time><h3>Frontend Developer</h3><p>Sample company, Pune<br>Apr 2021 – Dec 2022</p><p>Checkout, search and account pages in React, with tests.</p></div>
+<div class="job"><time>2023</time><h3>Full Stack Developer</h3><p>Sample company, Pune<br>Jan 2023 – Feb 2025</p><p>Features from the database to the screen, and the on-call phone every fourth week.</p></div>
+<div class="job"><time>Now</time><h3>Lead Developer</h3><p>Sample startup, Pune<br>Mar 2025 – present</p><p>A team of five. I plan the work, review the code and still write some of it.</p></div>
+</div></section>
+
+<section class="about" id="about" data-mood="sky" data-shape="globe">
+<h2 class="giant">Curious first, developer second</h2>
+<div class="bio"><p class="lead">I started by fixing my uncle's shop website and never really stopped. These days I am often the one who turns a long meeting into a short list.</p>
+<p>B.E. in Computer Engineering, Sample College, 8.6/10<br>Diploma in Computer Technology, Sample Polytechnic, 91%</p></div>
+<ul class="pit" aria-label="Skills" data-cursor="Throw"><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Next.js</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>MySQL</li><li>Redis</li><li>GraphQL</li><li>REST APIs</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li><li>Vite</li><li>Docker</li><li>AWS</li><li>Python</li><li>Git</li><li>GitHub Actions</li><li>Figma</li><li>Jest</li><li>Playwright</li><li>Agile / Scrum</li></ul>
+</section>
+
+<section class="contact" id="contact" data-mood="coral" data-shape="hello">
+<h2 class="giant">Let's build something</h2>
+<div class="contact-grid"><div><p class="lead">Tell me about the job or the idea. Two lines are enough to start.</p>
+<ul class="links">
+<li><a data-wa href="#contact">WhatsApp ↗</a></li>
+<li><a data-s="email" href="mailto:"></a></li>
+<li><a data-s="phone" href="tel:"></a></li>
+<li><a data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+<li><a data-link="github" href="#" target="_blank" rel="noopener">GitHub ↗</a></li>
+</ul></div>
+<div class="sheet-form">
+<form class="form" novalidate>
+<label for="f0">Name<input id="f0" name="Name" type="text" autocomplete="name" required></label>
+<label for="f1">Phone<input id="f1" name="Phone" type="tel" autocomplete="tel" required></label>
+<label for="s0">About<select id="s0" name="About"><option>A job</option><option>A freelance project</option><option>Something else</option></select></label>
+<label for="fm">Message<textarea id="fm" name="Message" rows="4"></textarea></label>
+<button class="btn primary" type="submit">Send it</button>
+<p class="status" role="status"></p>
+</form>
+</div></div>
+<footer class="foot"><span>© <span id="year">2026</span> <span data-s="name">Aarav Mehta</span></span><a href="#top">Back to top ↑</a></footer>
+</section>
+</main>
+<script src="settings.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/matter.min.js"></script>
+<script src="js/portrait.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/main.js"></script>
+<!-- Remove this link before you sell the files -->
+<a href="../../index.html" style="position:fixed;left:14px;bottom:74px;z-index:9;background:#fff;color:#15171C;border:1px solid #B9BFCA;border-radius:10px;padding:13px 16px;font:600 15px/1.2 sans-serif;text-decoration:none">All templates</a>
+</body>
+</html>

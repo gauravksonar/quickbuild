@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+<defs><linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#eab991"/><stop offset=".62" stop-color="#d99e74"/><stop offset="1" stop-color="#bb7d56"/></linearGradient><linearGradient id="jk" x1="0" x2="1"><stop offset="0" stop-color="#dfe3ff"/><stop offset="1" stop-color="#8b97e0"/></linearGradient><linearGradient id="hr" x1="0" x2="1" y2=".5"><stop offset="0" stop-color="#5a4a63"/><stop offset="1" stop-color="#33283f"/></linearGradient></defs>
+<path d="M232 420c-20-200 70-322 220-322s240 122 218 322c-8 90 30 160 34 260 4 90-50 150-120 160H318c-76-10-126-70-120-160 6-100 42-170 34-260z" fill="url(#hr)"/>
+<path d="M90 1200c0-230 60-350 200-396l100-44h120l100 44c140 46 200 166 200 396z" fill="url(#jk)"/>
+<path d="M366 620h168v140c0 60-38 130-84 170-46-40-84-110-84-170z" fill="#c78c63"/>
+<path d="M352 772l98 196 98-196 30 22-60 406H382l-60-406z" fill="#4b5fe0"/><path d="M372 770l78 150 78-150-10 90-68 150-68-150z" fill="#c78c63"/>
+<path d="M322 790l-46 34 34 110-40 34 116 232 24-30zM578 790l46 34-34 110 40 34-116 232-24-30z" fill="#b9c2f7"/>
+<path d="M284 360c0-130 72-196 166-196s166 66 166 196v80c0 140-84 250-166 250S284 580 284 440z" fill="url(#sk)"/>
+<path d="M262 452c-10-190 60-316 190-316 122 0 200 110 186 316-34-54-56-120-66-186-60 44-150 66-236 62-40 24-60 66-74 124z" fill="url(#hr)"/>
+<path d="M330 184c54-40 150-48 214-4-70-10-150-6-214 4z" fill="#7d6b88"/>
+<path d="M326 378c22-18 58-20 82-6M492 372c24-14 60-12 82 6" fill="none" stroke="#3a2d45" stroke-width="11" stroke-linecap="round"/>
+<path d="M336 424c14-22 56-22 70 2-14 18-56 18-70-2zM494 426c14-24 56-24 70-2-14 20-56 20-70 2z" fill="#fff"/><circle cx="371" cy="424" r="15" fill="#2b2136"/><circle cx="529" cy="424" r="15" fill="#2b2136"/><circle cx="376" cy="418" r="5" fill="#fff"/><circle cx="534" cy="418" r="5" fill="#fff"/>
+<path d="M332 420c18-26 58-26 78 2M490 422c20-28 60-28 78-2" fill="none" stroke="#2b2136" stroke-width="8" stroke-linecap="round"/>
+<path d="M450 436c-4 36-20 60-16 72 6 10 30 10 38 0" fill="none" stroke="#b0744f" stroke-width="8" stroke-linecap="round"/>
+<path d="M382 570c40 12 96 12 136 0-14 42-40 56-68 56s-54-14-68-56z" fill="#fff"/><path d="M374 566c44-18 58-10 76-4 18-6 32-14 76 4-50 16-102 16-152 0z" fill="#c2574f"/><path d="M382 572c14 48 40 64 68 64s54-16 68-64c-14 34-40 46-68 46s-54-12-68-46z" fill="#c2574f"/>
+<circle cx="288" cy="520" r="11" fill="#ffd154"/><circle cx="612" cy="520" r="11" fill="#ffd154"/>
+</svg>

@@ -78,7 +78,7 @@ const INNER = {
   'services.html': ['Services and fees page', 'What the agency does for buyers, sellers and tenants, and what it charges'],
 };
 for (const { t, d } of all) {
-  const dir = demo(t, d), kind = t.name.toLowerCase(), n = d.key === 'd1' ? 'Design 1' : d.key === 'd2' ? 'Design 2' : 'six pages';
+  const dir = demo(t, d), kind = t.name.toLowerCase(), n = d.key === 'multi' ? 'six pages' : 'Design ' + d.key.slice(1);
   // Copy guard: one squeezed script locked to this address, squeezed styles, no settings file or notes
   // Online demos use the GS Techworks number, and every message names the template. The templates you sell are not changed.
   const phone = SHOP.whatsapp.replace(/^91(\d{5})(\d{5})$/, '+91 $1 $2'), sample = d.brand.startsWith('Your Name') ? '' : ` (${d.brand.replace(', six pages', '')})`;
@@ -87,7 +87,9 @@ for (const { t, d } of all) {
   write(dir + 'settings.js', swap(set, /"phone": "\+91 00000 00000"/, `"phone": "${phone}"`, dir + 'settings.js'));
   let main = swap(read(dir + 'js/main.js'), /'\?text='\+encodeURIComponent\(t\)/, `'?text='+encodeURIComponent(${JSON.stringify(intro)}+(t?'\\n\\nSent from the demo:\\n'+t:''))`, dir + 'js/main.js');
   write(dir + 'js/main.js', swap(main, /waLink\('Hello '\+S\.name\+', I found your website\.'\)/, "waLink('')", dir + 'js/main.js'));
-  const js = ['settings.js', 'js/motion.min.js', 'js/effects.js', 'js/main.js'], code = js.map(f => read(dir + f) + (f.includes('motion') ? '\nwindow.Motion=Motion;' : '')).join('\n;');
+  const tags = /(?:<script src="[^"]+"><\/script>\s*)+/, js = [...read(dir + 'index.html').match(tags)[0].matchAll(/src="([^"]+)"/g)].map(x => x[1]), code = js.map(f => read(dir + f) + (f.includes('motion') ? '\nwindow.Motion=Motion;' : '')).join('\n;');
+  if (js[0] !== 'settings.js' || js.at(-1) !== 'js/main.js') stop(`${dir}index.html: scripts must start with settings.js and end with js/main.js.`);
+  rmSync(join(OUT, dir, 'tools'), { recursive: true, force: true }); // helpers for buyers, not for the demo
   write(dir + 'js/demo.js', '/* Copyright GS Techworks. Demo for viewing only. Third-party licences: LICENSES.txt */\n' + transformSync(guard(url.hostname, BASE, code), { minify: true, legalComments: 'eof', charset: 'utf8' }).code);
   js.forEach(f => rmSync(join(OUT, dir, f)));
   write(dir + 'css/style.css', transformSync(read(dir + 'css/style.css'), { loader: 'css', minify: true, charset: 'utf8' }).code);
@@ -101,8 +103,9 @@ for (const { t, d } of all) {
     let s = read(dir + f);
     s = swap(s, TITLE, `<title>${esc(title)}</title>`, path);
     s = swap(s, DESC, `<meta name="description" content="${esc(desc)}">\n${social({ title, desc, path, img: shot(t, d) })}`, path);
-    s = swap(s, /<script src="settings\.js"><\/script>\s*<script src="js\/motion\.min\.js"><\/script>\s*<script src="js\/effects\.js"><\/script>\s*<script src="js\/main\.js"><\/script>/, '', path);
-    s = swap(s, /<a href="\.\.\/\.\.\/index\.html"[^>]*>All templates<\/a>/, `<div id="${LINK_ID}" style="position:fixed;left:14px;bottom:18px;z-index:60;display:flex;background:#fff;border:1px solid #B9BFCA;border-radius:10px;font:600 15px/1.2 sans-serif"><a href="../../" style="${chip}">All designs</a><a href="${buy}" target="_blank" rel="noopener" style="${chip};border-left:1px solid #B9BFCA">Buy this design</a></div>\n<script src="js/demo.js"></script>`, path);
+    s = swap(s, tags, '', path);
+    const lift = s.match(/bottom:(\d+px)[^>]*>All templates</)?.[1] ?? '18px'; // sits where the design leaves room
+    s = swap(s, /<a href="\.\.\/\.\.\/index\.html"[^>]*>All templates<\/a>/, `<div id="${LINK_ID}" style="position:fixed;left:14px;bottom:${lift};z-index:60;display:flex;background:#fff;border:1px solid #B9BFCA;border-radius:10px;font:600 15px/1.2 sans-serif"><a href="../../" style="${chip}">All designs</a><a href="${buy}" target="_blank" rel="noopener" style="${chip};border-left:1px solid #B9BFCA">Buy this design</a></div>\n<script src="js/demo.js"></script>`, path);
     s = s.replace(/<!--[\s\S]*?-->\s*/g, '').replace(/^<!DOCTYPE html>/i, '$&\n<!-- Copyright GS Techworks. This demo is for viewing only. To use the design, buy it at ' + BASE + ' -->');
     s = s.replaceAll('href="index.html"', 'href="./"');
     write(dir + f, s); urls.push(path);
@@ -144,7 +147,7 @@ for (const c of CATEGORIES) {
     head: `<meta name="description" content="${esc(c.desc)}">\n${social({ title: c.title, desc: c.desc, path, img: shot(t, two[1]) })}\n${ld(crumbs)}`,
     body: `<section class="top"><div class="w"><nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.name)}</span></nav>
 <h1>${esc(c.h1)}</h1><p class="lead">${esc(c.intro)}</p><div class="acts"><a class="btn" href="#designs">See the designs</a><a class="btn line" href="${wa(`Hello GS Techworks, I need a website. My business: ${t.name}.`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></section>
-<section id="designs" class="tight"><div class="w"><h2>${multi ? 'Three versions' : 'Two designs'} you can try now</h2><div class="grid two">${[...two, ...(multi ? [multi] : [])].map(card).join('')}</div></div></section>
+<section id="designs" class="tight"><div class="w"><h2>${multi ? 'Three versions' : two.length > 2 ? 'Four designs' : 'Two designs'} you can try now</h2><div class="grid two">${[...two, ...(multi ? [multi] : [])].map(card).join('')}</div></div></section>
 <section class="soft"><div class="w"><h2>What the website should do</h2><div class="needs">${c.needs.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
 <section><div class="w"><h2>Prices</h2><div class="plans">${PRICES.map(p => `<div><h3>${esc(p.h)}</h3><p class="cost">${esc(p.p)} <small>${esc(p.s)}, ${esc(p.q)}</small></p><p>${esc(p.t)}</p><ul>${p.l.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div><p class="mu note">Domain names are extra.</p></div></section>
 <section class="soft"><div class="w"><h2>Questions</h2><div class="faq">${c.faq.map(([q, a]) => `<div><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}</div></div></section>

@@ -253,6 +253,22 @@ window.SHOP = {
           "line": "A dark grid with projects that stack as you scroll.",
           "colour": "#5BE3A8",
           "on": "#101114"
+        },
+        {
+          "key": "d3",
+          "folder": "design-3",
+          "brand": "Aarav Mehta",
+          "line": "3D cubes that build the name, a portrait and a new shape for every section.",
+          "colour": "#4B63FF",
+          "on": "#FFFFFF"
+        },
+        {
+          "key": "d4",
+          "folder": "design-4",
+          "brand": "Isha Rao",
+          "line": "Near-black and calm, with a large portrait and projects you can try.",
+          "colour": "#8B9AFF",
+          "on": "#08090C"
         }
       ]
     }

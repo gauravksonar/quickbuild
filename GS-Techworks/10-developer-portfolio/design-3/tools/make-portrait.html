@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Turn a photo into cubes</title>
+<style>body{margin:0;background:#0c0e1c;color:#f4f5ff;font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:40px 20px;display:grid;gap:18px}h1{margin:0;font-size:32px;line-height:1.15}p,ol{margin:0;color:#b4b9d6}canvas{width:min(100%,480px);background:#0c0e1c;border:1px solid #ffffff2a;border-radius:16px}label{display:grid;gap:6px;font-weight:600}button{justify-self:start;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:#ffc93c;color:#1a1300;font:600 16px system-ui;cursor:pointer}button:disabled{opacity:.45;cursor:default}div{display:flex;flex-wrap:wrap;gap:10px}input[type=range]{width:min(100%,480px)}</style></head>
+<body><main><h1>Turn a photo into cubes</h1>
+<p>Choose a square photo of a face. A cut-out with a transparent background works best. The photo stays on your computer.</p>
+<label>Photo<input id="pick" type="file" accept="image/*"></label>
+<canvas id="view" width="960" height="960"></canvas>
+<label>Hide dark areas<input id="cut" type="range" min="0" max="70" value="12"></label>
+<div><button id="js" disabled>Save portrait.js</button><button id="pic" disabled>Save portrait.webp</button></div>
+<ol><li>Put portrait.js in the js folder and replace the old one.</li><li>Put portrait.webp in the images folder and replace the old one. It shows when a device cannot draw 3D.</li></ol></main>
+<script>
+const G=96,$=i=>document.getElementById(i),view=$('view').getContext('2d');let img=null,cubes='';
+// Each cube is 6 hex digits: column (2), row (2), size (1), colour (1: 0 white, 1 blue, 2 light blue)
+function toCubes(im,cut){
+  const c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=G;const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,s=Math.min(w,h);x.imageSmoothingQuality='high';x.drawImage(im,(w-s)/2,(h-s)/2,s,s,0,0,G,G);
+  const d=x.getImageData(0,0,G,G).data,l=[];for(let i=0;i<G*G;i++)l.push(d[i*4+3]>110?(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255:-1);
+  const seen=l.filter(v=>v>=0).sort((a,b)=>a-b),lo=seen[Math.floor(seen.length*.02)]||0,hi=seen[Math.floor(seen.length*.98)]||1;let out='';
+  l.forEach((v,i)=>{if(v<0)return;const t=Math.max(0,Math.min(1,(v-lo)/(hi-lo||1)));if(t*100<cut)return;const size=Math.round(5+t*10),col=t>.56?0:t>.46?2:1;out+=(i%G).toString(16).padStart(2,'0')+Math.floor(i/G).toString(16).padStart(2,'0')+size.toString(16)+col});
+  return out}
+function draw(){view.clearRect(0,0,960,960);for(let i=0;i<cubes.length;i+=6){const p=(k,n)=>parseInt(cubes.substr(i+k,n),16),s=p(4,1)/15*9.4;view.fillStyle=['#eef0ff','#4b63ff','#9aa8ff'][p(5,1)];view.fillRect(p(0,2)*10+5-s/2,p(2,2)*10+5-s/2,s,s)}}
+const file=()=>"'use strict';\n/* The portrait as cubes, on a 96 by 96 grid. Make your own with tools/make-portrait.html. */\nwindow.PORTRAIT = { grid: 96, cubes: '"+cubes+"' };\n";
+function make(){if(!img)return;cubes=toCubes(img,+$('cut').value);draw();$('js').disabled=$('pic').disabled=false}
+$('pick').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{img=i;make()};i.src=r.result};r.readAsDataURL(f)};
+$('cut').oninput=make;
+const save=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('js').onclick=()=>save(new Blob([file()],{type:'text/javascript'}),'portrait.js');
+$('pic').onclick=()=>$('view').toBlob(b=>save(b,'portrait.webp'),'image/webp',.85);
+</script></body></html>

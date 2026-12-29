@@ -12,6 +12,7 @@ Each numbered folder is one kind of business with two designs:
   single-page         Design 1, playful and interactive
   design-2            Design 2, large photos and calm layouts
   multi-page          six-page version (01-real-estate only)
+  design-3, design-4  two more designs (10-developer-portfolio only)
 images/previews       Pictures of the designs shown on the landing website
 
 YOUR WHATSAPP NUMBER

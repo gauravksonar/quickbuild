@@ -169,11 +169,11 @@ export const CATEGORIES = [
     id: '10-developer-portfolio', slug: 'developer-portfolio-website', name: 'Developer portfolio websites',
     title: 'Developer Portfolio Website from ₹499 | GS Techworks',
     h1: 'Developer portfolio websites',
-    desc: 'Ready-made portfolio websites for developers, students and freelancers. Projects, experience and contact in one place. Two live designs, from ₹499.',
+    desc: 'Ready-made portfolio websites for developers, students and freelancers. Projects, experience and contact in one place. Four live designs, from ₹499.',
     intro: 'A recruiter or client may give your portfolio a minute. Put your best project, your part in it and a way to contact you where they will be seen.',
     needs: [
       ['Projects with a point', 'Say what the project does, who uses it and what you built. A screenshot and a working link help more than a list of tools.'],
-      ['A design people remember', 'Design 1 is a desktop with draggable windows and a console. Design 2 is a dark grid where projects stack as you scroll.'],
+      ['A design people remember', 'Design 1 is a desktop with draggable windows and a console. Design 2 is a dark grid where projects stack as you scroll. Design 3 builds your name from 3D cubes. Design 4 is near-black and calm, with room for a large portrait.'],
       ['Experience that is easy to scan', 'Keep each role or course to a few lines. The full story can stay in your CV.'],
       ['A direct way to reach you', 'Make it clear whether you want a job, freelance work or both. Messages open in WhatsApp.'],
     ],
