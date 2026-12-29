@@ -161,19 +161,32 @@ function Prices({ wa, theme }) {
   </div></section>;
 }
 
-function Product({ wa, still }) {
-  const ref = useRef(null), { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] }), s = useSpring(p, { stiffness: 110, damping: 26 });
-  const b = useTransform(s, [0, 0.46], [84, 0]), la = useTransform(s, [0.2, 0.36], [1, 0]), fin = useTransform(s, [0.38, 0.54], [0, 1]), fy = useTransform(s, [0.38, 0.54], [40, 0]), rot = useTransform(s, [0, 0.46], [-8, 0]);
-  const [idea, setIdea] = useState('');
-  return <section id="product" className={'prod' + (still ? ' flat' : '')} ref={ref}><div className="hold"><div className="w pg">
-    <div className="lock" aria-hidden="true"><motion.svg viewBox={BOX} style={still ? {} : { rotate: rot }}><path fill="currentColor" d={Q} /><motion.path fill="currentColor" fillRule="evenodd" d={B} className="h2p" style={still ? {} : { x: b }} /></motion.svg>{!still && <motion.div className="tags" style={{ opacity: la }}><span>Your idea</span><span>Our build</span></motion.div>}</div>
-    <motion.div className="ptx" style={still ? {} : { opacity: fin, y: fy }}><h2>Your idea and our implementation. A good fit.</h2><p>You know your customers, the daily mess and the thing that should exist. We bring design, code and the patience to finish. Together that becomes a product people use.</p>
-      <form onSubmit={e => { e.preventDefault(); window.open(wa('Hello QuickBuild, I have a product idea: ' + idea.trim()), '_blank', 'noopener'); }}><label htmlFor="idea">Describe it in one line</label><div className="ask"><input id="idea" value={idea} onChange={e => setIdea(e.target.value)} placeholder="An app that helps my tuition class track fees" required /><button className="btn" type="submit">Get a custom quote<Arrow /></button></div></form></motion.div>
+// Large screens hold the section still while the b slides into the Q. Phones and short screens just scroll past it.
+const ROOMY = '(min-width:1240px) and (min-height:640px)';
+function useRoomy() {
+  const [roomy, set] = useState(() => matchMedia(ROOMY).matches);
+  useEffect(() => { const m = matchMedia(ROOMY), f = () => set(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
+  return roomy;
+}
+const IDEAS = [['Fee tracker', 'An app that helps my tuition class track fees'], ['Booking system', 'A booking system where my customers pick a time'], ['Stock list', 'A stock list my staff can update from their phones']];
+function Product({ wa, still, pin }) {
+  const ref = useRef(null), art = useRef(null), field = useRef(null), [idea, setIdea] = useState('');
+  const { scrollYProgress: p } = useScroll(pin ? { target: ref, offset: ['start start', 'end end'] } : { target: art, offset: ['start 0.8', 'start 0.2'] }), s = useSpring(p, { stiffness: 130, damping: 28 });
+  const to = [0.06, 0.8], x = useTransform(s, to, [86, 0]), turn = useTransform(s, to, [10, 0]), grow = useTransform(s, to, [0.68, 1]), words = useTransform(s, [0.24, 0.4], [1, 0]);
+  const send = e => { e.preventDefault(); window.open(wa('Hello QuickBuild, I have a product idea: ' + idea.trim()), '_blank', 'noopener'); };
+  return <section className={'prod' + (still ? ' flat' : pin ? ' pin' : '')} ref={ref}><span id="product" className="spot" /><div className="hold"><div className="w pg">
+    <div className="lock" aria-hidden="true" ref={art}><svg viewBox={BOX}><motion.g style={still ? {} : { scale: grow, originX: 0, originY: 0.5 }}><path fill="currentColor" d={Q} />
+      <motion.g style={still ? {} : { x }}><motion.g style={still ? {} : { rotate: turn }}><circle className="gap" cx="54" cy="56" r="13" /><path className="h2p" fill="currentColor" fillRule="evenodd" d={B} /></motion.g>{!still && <motion.text x="54" y="132" className="h2t" style={{ opacity: words }}>Our build</motion.text>}</motion.g>
+      {!still && <motion.text x="54" y="132" style={{ opacity: words }}>Your idea</motion.text>}</motion.g></svg></div>
+    <Rise className="ptx"><h2>Your idea and our implementation. A good fit.</h2><p>Product development is for when a ready-made website is not enough. We design and build web apps, customer portals and internal tools around the way you work.</p>
+      <form onSubmit={send}><label htmlFor="idea">Describe it in one line</label><div className="ask"><input id="idea" ref={field} value={idea} onChange={e => setIdea(e.target.value)} placeholder="What should it do, and for whom?" pattern=".*\S.*" title="Write a few words about your idea" autoComplete="off" aria-describedby="ideahelp" required /><button className="btn" type="submit">Get a custom quote<Arrow /></button></div>
+        <div className="try1" role="group" aria-label="Example ideas"><span>Or start from an example:</span>{IDEAS.map(([a, b]) => <button key={a} type="button" aria-pressed={idea === b} onClick={() => { setIdea(b); field.current?.focus({ preventScroll: true }); }}>{a}</button>)}</div>
+        <small id="ideahelp">This opens WhatsApp with your idea filled in. Nothing is sent until you press send there.</small></form></Rise>
   </div></div></section>;
 }
 
 const STAGES = [['Shape', 'One call. We write the idea down as a short plan: who it is for, what the first version does and what can wait.'], ['Design', 'Screens you can click through on your own phone. Changing your mind is cheap here.'], ['Build', 'Working software in small steps. You try each part and tell us what feels wrong.'], ['Launch', 'We put it online, hand over the code and stay close while the first users arrive.']];
-const Stages = () => <section className="stg"><div className="w">{STAGES.map(([a, b], i) => <Rise key={a} className="sg"><h3>{a}</h3><p>{b}</p></Rise>)}<Rise className="qn"><p>There is no price list for this because no two ideas are the same size. You get a written quote after the first call, before any work begins.</p></Rise></div></section>;
+const Stages = () => <section className="stg"><div className="w"><h2>From idea to launch</h2>{STAGES.map(([a, b], i) => <Rise key={a} className="sg"><h3>{a}</h3><p>{b}</p></Rise>)}<Rise className="qn"><p>There is no price list for this because no two ideas are the same size. You get a written quote after the first call, before any work begins.</p></Rise></div></section>;
 
 function Clients({ list = [], wa }) {
   if (!list.length) return null;
@@ -188,14 +201,16 @@ function Clients({ list = [], wa }) {
 const Faq = () => <section id="faq" className="soft"><div className="w qa"><Head text="Questions" /><Rise>{FAQ.map(([q, a], i) => <details key={q} name="faq" open={i === 0 || undefined}><summary>{q}</summary><p>{a}</p></details>)}</Rise></div></section>;
 
 export default function App({ shop }) {
-  const still = !!useReducedMotion(), [theme, flip] = useTheme(), wa = m => `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(m)}`;
+  const still = !!useReducedMotion(), roomy = useRoomy(), [theme, flip] = useTheme(), wa = m => `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(m)}`;
   const found = shop.templates.findIndex(t => '#' + t.id.slice(3) === location.hash), start = found < 0 ? 1 : found, [pick, setPick] = useState({ t: start, d: 1 });
   const { scrollYProgress } = useScroll(), px = useSpring(scrollYProgress, { stiffness: 200, damping: 40 });
-  useEffect(() => { if (still) return; const l = new Lenis({ lerp: 0.11, anchors: { offset: -76 } }); let id; const f = t => { l.raf(t); id = requestAnimationFrame(f); }; id = requestAnimationFrame(f); return () => { cancelAnimationFrame(id); l.destroy(); }; }, [still]);
+  // A link such as #product can open before the page is built, so go there once it is. Refresh and Back keep their place.
+  useEffect(() => { if (performance.getEntriesByType('navigation')[0]?.type === 'navigate' && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, []);
+  useEffect(() => { if (still) return; const l = new Lenis({ lerp: 0.11, anchors: true }); let id; const f = t => { l.raf(t); id = requestAnimationFrame(f); }; id = requestAnimationFrame(f); return () => { cancelAnimationFrame(id); l.destroy(); }; }, [still]);
   return <MotionConfig reducedMotion="user">{!still && <Cursor />}<a className="skip" href="#designs">Skip to designs</a><motion.div className="prog" style={{ scaleX: px }} aria-hidden="true" />
     <Header shop={shop} wa={wa} theme={theme} flip={flip} />
     <main id="top"><Hero {...{ shop, wa, pick, setPick, still }} />
-      <Gallery shop={shop} wa={wa} /><TryIt /><Prices wa={wa} theme={theme} /><Product wa={wa} still={still} /><Stages /><Clients list={shop.clients} wa={wa} /><Faq />
+      <Gallery shop={shop} wa={wa} /><TryIt /><Prices wa={wa} theme={theme} /><Product key={roomy ? 1 : 0} wa={wa} still={still} pin={roomy} /><Stages /><Clients list={shop.clients} wa={wa} /><Faq />
       <section className="end">{!still && <div aria-hidden="true"><ScrollVelocity texts={['Say hello · ']} velocity={40} className="vel" numCopies={6} /></div>}<div className="w"><h2>Tell us what you do. We will tell you what fits.</h2><Magnet padding={70} magnetStrength={4}><a className="btn big" href={wa('Hello QuickBuild, my business is ')} target="_blank" rel="noopener">Message us on WhatsApp<Arrow /></a></Magnet></div></section></main>
     <footer><nav className="w fl" aria-label="All designs">{shop.pages?.length > 0 && <div className="fg"><h2>Websites by business</h2><ul>{shop.pages.map(p => <li key={p.url}><a href={p.url}>{p.name}</a></li>)}</ul></div>}
       <div className="fd"><h2>All designs</h2><ul>{shop.templates.flatMap(t => t.designs.map(d => <li key={t.id + d.key}><a href={live(t, d)}>{t.name}: {d.brand}</a></li>))}</ul></div></nav>
