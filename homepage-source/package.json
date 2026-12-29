@@ -1,9 +1,9 @@
 {
-  "name": "gs-techworks-homepage",
+  "name": "quickbuild-homepage",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.jsx --bundle --minify --format=iife --jsx=automatic --external:'../fonts/*' --define:process.env.NODE_ENV='\"production\"' --outfile=../GS-Techworks/js/home.js && node -e \"const f=require('fs');f.renameSync('../GS-Techworks/js/home.css','../GS-Techworks/css/home.css')\"",
+    "build": "esbuild src/main.jsx --bundle --minify --format=iife --jsx=automatic --external:'../fonts/*' --define:process.env.NODE_ENV='\"production\"' --outfile=../QuickBuild/js/home.js && node -e \"const f=require('fs');f.renameSync('../QuickBuild/js/home.css','../QuickBuild/css/home.css')\"",
     "site": "npm run build && node build-site.mjs"
   },
   "dependencies": { "lenis": "^1", "motion": "^12", "react": "^19", "react-dom": "^19" },

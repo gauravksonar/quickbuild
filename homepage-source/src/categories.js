@@ -5,7 +5,7 @@
 export const CATEGORIES = [
   {
     id: '01-real-estate', slug: 'real-estate-website-design', name: 'Real estate websites',
-    title: 'Real Estate Website Design from ₹499 | GS Techworks',
+    title: 'Real Estate Website Design from ₹499 | QuickBuild',
     h1: 'Real estate website design',
     desc: 'Ready-made websites for estate agents and property consultants. Listings, loan calculator and site visit enquiries on WhatsApp. From ₹499.',
     intro: 'A buyer compares several homes before calling anyone. Your website should show what is available, what it costs each month and how to book a visit.',
@@ -23,7 +23,7 @@ export const CATEGORIES = [
   },
   {
     id: '02-restaurant', slug: 'restaurant-website-design', name: 'Restaurant websites',
-    title: 'Restaurant Website Design from ₹499 | GS Techworks',
+    title: 'Restaurant Website Design from ₹499 | QuickBuild',
     h1: 'Restaurant website design',
     desc: 'Ready-made restaurant websites with a readable menu, photos, timings and table requests on WhatsApp. See two live designs, from ₹499.',
     intro: 'People open a restaurant website hungry and on a phone. They want the menu, the timings and the way to a table, in that order.',
@@ -41,7 +41,7 @@ export const CATEGORIES = [
   },
   {
     id: '03-salon-spa', slug: 'salon-website-design', name: 'Salon and spa websites',
-    title: 'Salon and Spa Website Design from ₹499 | GS Techworks',
+    title: 'Salon and Spa Website Design from ₹499 | QuickBuild',
     h1: 'Salon and spa website design',
     desc: 'Ready-made salon and spa websites with a clear price list, bridal packages and booking requests on WhatsApp. See two live designs, from ₹499.',
     intro: 'A new client wants to know what a visit costs and whether your work suits them. A clear price list and a few honest photos do most of that job.',
@@ -59,7 +59,7 @@ export const CATEGORIES = [
   },
   {
     id: '04-gym', slug: 'gym-website-design', name: 'Gym websites',
-    title: 'Gym Website Design from ₹499 | GS Techworks',
+    title: 'Gym Website Design from ₹499 | QuickBuild',
     h1: 'Gym and fitness website design',
     desc: 'Ready-made gym websites with a class timetable, membership plans and trial requests on WhatsApp. See two live designs, from ₹499.',
     intro: 'Someone looking for a gym is checking three things: the fees, the timings and whether they will feel out of place. Answer all three before you ask them to join.',
@@ -77,7 +77,7 @@ export const CATEGORIES = [
   },
   {
     id: '05-dental-clinic', slug: 'dental-clinic-website-design', name: 'Dental clinic websites',
-    title: 'Dental Clinic Website Design from ₹499 | GS Techworks',
+    title: 'Dental Clinic Website Design from ₹499 | QuickBuild',
     h1: 'Dental clinic website design',
     desc: 'Ready-made dental clinic websites that explain treatments, show prices and take visit requests on WhatsApp. See two live designs, from ₹499.',
     intro: 'Most patients arrive at a dental website with a sore tooth or a worry. Plain words, visible prices and a quick way to ask for a visit help them decide.',
@@ -95,7 +95,7 @@ export const CATEGORIES = [
   },
   {
     id: '06-coaching-class', slug: 'coaching-class-website-design', name: 'Coaching class websites',
-    title: 'Coaching Class Website Design from ₹499 | GS Techworks',
+    title: 'Coaching Class Website Design from ₹499 | QuickBuild',
     h1: 'Coaching class website design',
     desc: 'Ready-made websites for tuition and coaching classes. Batches, fees and demo class requests on WhatsApp. See two live designs, from ₹499.',
     intro: 'Parents choose a class and students have to like it. The website has to give parents the batch, fees and timings, and give students a reason to come to the demo.',
@@ -113,7 +113,7 @@ export const CATEGORIES = [
   },
   {
     id: '07-travel-agency', slug: 'travel-agency-website-design', name: 'Travel agency websites',
-    title: 'Travel Agency Website Design from ₹499 | GS Techworks',
+    title: 'Travel Agency Website Design from ₹499 | QuickBuild',
     h1: 'Travel agency website design',
     desc: 'Ready-made travel agency websites with trips by month, clear inclusions and enquiries on WhatsApp. See two live designs, from ₹499.',
     intro: 'Travellers usually know when they are free before they know where to go. A good travel website starts there, then makes the cost and the plan easy to understand.',
@@ -131,7 +131,7 @@ export const CATEGORIES = [
   },
   {
     id: '08-interior-design', slug: 'interior-designer-website-design', name: 'Interior designer websites',
-    title: 'Interior Designer Website Design from ₹499 | GS Techworks',
+    title: 'Interior Designer Website Design from ₹499 | QuickBuild',
     h1: 'Interior designer website design',
     desc: 'Ready-made websites for interior designers and studios. Project photos, cost estimates and enquiries on WhatsApp. Two live designs, from ₹499.',
     intro: 'Clients look at your rooms first and ask about cost second. Show finished work at a generous size, then give an honest idea of what a project might cost.',
@@ -149,7 +149,7 @@ export const CATEGORIES = [
   },
   {
     id: '09-photographer', slug: 'photographer-website-design', name: 'Photographer websites',
-    title: 'Photographer Website Design from ₹499 | GS Techworks',
+    title: 'Photographer Website Design from ₹499 | QuickBuild',
     h1: 'Photographer website design',
     desc: 'Ready-made photographer websites that show your work, packages and date enquiries on WhatsApp. See two live designs, from ₹499.',
     intro: 'Social media shows your latest pictures. A website shows your best ones, what you charge and whether a date is worth asking about.',
@@ -167,7 +167,7 @@ export const CATEGORIES = [
   },
   {
     id: '10-developer-portfolio', slug: 'developer-portfolio-website', name: 'Developer portfolio websites',
-    title: 'Developer Portfolio Website from ₹499 | GS Techworks',
+    title: 'Developer Portfolio Website from ₹499 | QuickBuild',
     h1: 'Developer portfolio websites',
     desc: 'Ready-made portfolio websites for developers, students and freelancers. Projects, experience and contact in one place. Four live designs, from ₹499.',
     intro: 'A recruiter or client may give your portfolio a minute. Put your best project, your part in it and a way to contact you where they will be seen.',

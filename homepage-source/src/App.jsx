@@ -8,16 +8,17 @@ import SpotlightCard from './reactbits/SpotlightCard.jsx';
 import ScrollVelocity from './reactbits/ScrollVelocity.jsx';
 import Magnet from './reactbits/Magnet.jsx';
 import { FAQ, PRICES } from './content.js';
+import { ACCENT, B, BOX, Q, SMALL_B, SMALL_BOX, SMALL_Q } from './logo.js';
 
 const ease = [0.22, 1, 0.36, 1];
-const G = 'M49.5 17.5H27.500a10 10 0 0 0 0 20h6', H = 'M14.5 46.5h22a10 10 0 0 0 0-20h-6';
 const shot = (t, d, k) => `images/previews/${t.id}-${d.key}-${k}.webp`;
 // Opened from a folder, links need index.html. The hosted copy uses the clean address Google lists.
 const live = (t, d) => `${t.id}/${d.folder}/${window.SHOP.hosted ? '' : 'index.html'}`;
 
 const I = ({ d, ...p }) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}><path d={d} /></svg>;
 const Arrow = () => <I d="M5 12h14M13 6l6 6-6 6" className="ar" />;
-const Mark = () => <svg className="mark" viewBox="8 10 48 44" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="5.6"><path d={G} /><path d={H} /></g></svg>;
+const Mark = ({ snap }) => <svg className={'mark' + (snap ? ' snap' : '')} viewBox={BOX} aria-hidden="true"><path fill="currentColor" d={Q} /><path className="lb" fill={ACCENT} fillRule="evenodd" d={B} /></svg>;
+const Logo = p => <a className="logo" href="#top"><Mark {...p} /><span><b>Quick</b>Build</span></a>;
 const Rise = ({ children, d = 0, ...p }) => <motion.div initial={{ opacity: 0, y: 44 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.9, delay: d, ease }} {...p}>{children}</motion.div>;
 const Head = ({ text, children }) => <div className="hd"><h2><BlurText text={text} delay={60} distance={26} blur={8} stepDuration={0.4} direction="bottom" /></h2>{children && <Rise><p>{children}</p></Rise>}</div>;
 
@@ -63,7 +64,7 @@ function Cursor() {
     <div style={{ opacity: show ? 1 : 0 }} className="cs">
       <motion.div style={{ x: sx, y: sy }}><motion.svg className="cr" viewBox="0 0 40 40" initial={false} animate={{ scale: lock ? press : 0.2, opacity: lock ? 1 : 0 }} transition={t}><g><path d={arc} className="co" /><path d={arc} className="ci2" /></g></motion.svg></motion.div>
       <motion.div style={{ x, y }}>
-        <motion.div style={{ rotate: lean }}><motion.svg className="cm" viewBox="0 2 64 60" initial={false} animate={{ scale: lock ? 0 : press, rotate: lock ? 90 : 0 }} transition={t}><g className="hg"><path d={G} className="co" /><path d={G} className="ci2" /></g><g className="hh"><path d={H} className="co" /><path d={H} className="ci2" /></g></motion.svg></motion.div>
+        <motion.div style={{ rotate: lean }}><motion.svg className="cm" viewBox={SMALL_BOX} initial={false} animate={{ scale: lock ? 0 : press, rotate: lock ? 90 : 0 }} transition={t}><path d={SMALL_Q} className="cq" /><path d={SMALL_B} className="cb" fillRule="evenodd" /></motion.svg></motion.div>
         <i style={{ scale: lock ? 1 : 0 }} /></motion.div></div>
     {sparks.map(k => <div key={k.id} className="spk" style={{ left: k.x, top: k.y }}>{[0, 1, 2, 3, 4, 5, 6, 7].map(j => <b key={j} style={{ '--a': j * 45 + 22.5 + 'deg' }} />)}</div>)}</div>;
 }
@@ -73,10 +74,10 @@ function Header({ shop, wa, theme, flip }) {
   useMotionValueEvent(scrollY, 'change', y => { const p = scrollY.getPrevious() ?? 0; if (Math.abs(y - p) > 4) setAway(y > p && y > 500); });
   useEffect(() => { const k = e => e.key === 'Escape' && setOpen(false); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
   return <header className={(away && !open ? 'away ' : '') + (open ? 'open' : '')} onFocus={() => setAway(false)}><div className="w">
-    <a className="logo" href="#top"><Mark />GS Techworks</a>
+    <Logo snap />
     <nav id="menu" onClick={e => e.target.closest('a') && setOpen(false)}><a href="#designs">Designs</a><a href="#try">Make it yours</a><a href="#prices">Prices</a><a href="#product">Product development</a>{shop.clients?.length > 0 && <a href="#clients">Clients</a>}</nav>
     <div className="hx"><button className="ico" type="button" onClick={flip} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>{theme === 'dark' ? <I d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" /> : <I d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z" />}</button>
-      <a className="btn sm" href={wa('Hello GS Techworks, I need a website.')} target="_blank" rel="noopener">WhatsApp</a>
+      <a className="btn sm" href={wa('Hello QuickBuild, I need a website.')} target="_blank" rel="noopener">WhatsApp</a>
       <button className="ico bg" type="button" aria-label="Menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}><I d={open ? 'M6 6l12 12M18 6 6 18' : 'M4 8h16M4 16h16'} /></button></div>
   </div></header>;
 }
@@ -89,11 +90,14 @@ function Hero({ shop, wa, pick, setPick, still }) {
   const choose = (a, b = 0) => { touched.current = true; setPick({ t: a, d: b }); };
   useEffect(() => { rot.current?.jumpTo?.(ti); const c = chips.current, b = c?.children[ti]; if (b && c.scrollWidth > c.clientWidth) c.scrollTo({ left: b.offsetLeft - 20, behavior: 'smooth' }); }, [ti]);
   // Shows the next business every few seconds until the visitor chooses one
-  useEffect(() => { if (still || hold) return; const i = setInterval(() => { if (!touched.current && !document.hidden && scrollY < innerHeight * 0.8) setPick(q => ({ t: (q.t + 1) % T.length, d: (q.t + 1) % 2 })); }, 4200); return () => clearInterval(i); }, [still, hold, T.length, setPick]);
+  useEffect(() => { if (still || hold) return; const i = setInterval(() => { if (!touched.current && !document.hidden && scrollY < innerHeight * 0.8) setPick(q => ({ t: (q.t + 1) % T.length, d: (q.t + 1) % 2 })); }, 2500); return () => clearInterval(i); }, [still, hold, T.length, setPick]);
+  // Loads the next pictures early so each change is smooth
+  useEffect(() => { if (still || touched.current) return; const n = T[(ti + 1) % T.length], x = n.designs[(ti + 1) % 2]; ['desktop', 'phone'].forEach(k => { new Image().src = shot(n, x, k); }); }, [ti, still, T]);
   return <section className="hero" ref={sec} style={{ '--c': d.colour, '--on': d.on }}>
     <div className="glow" aria-hidden="true" />
     <div className="w">
-      <h1><span className="sr">Ready-made websites for restaurants, clinics, gyms, shops and more</span><span aria-hidden="true"><span className="l1">A website for your</span> <RotatingText ref={rot} texts={words} auto={false} startIndex={ti} animatePresenceMode="popLayout" mainClassName="rot" splitLevelClassName="rs" staggerDuration={0.018} staggerFrom="first" transition={{ type: 'spring', damping: 28, stiffness: 340 }} /></span></h1>
+      <h1>We build websites <span className="l2">for your business</span></h1>
+      <p className={'for' + (still ? ' all' : '')}><span className={still ? undefined : 'sr'}>Perfect for {words.slice(0, -1).join(', ')} and {words.at(-1)}</span>{!still && <span className="fr" aria-hidden="true">Perfect for <span className="slot">{words.map(x => <span key={x} className="sz">{x}</span>)}<RotatingText ref={rot} texts={words} auto={false} startIndex={ti} animatePresenceMode="popLayout" mainClassName="rot" splitLevelClassName="rs" staggerDuration={0.018} staggerFrom="first" transition={{ type: 'spring', damping: 28, stiffness: 340 }} /></span></span>}</p>
       <div className="sub"><p>Pick your business. See two finished designs. Make your own website for ₹499, or let us make it for you from ₹1,499.</p><div className="acts"><Magnet padding={50} magnetStrength={5}><a className="btn" href="#designs">See every design<Arrow /></a></Magnet><a className="btn line" href="#product">I have an app idea</a></div></div>
       <div className="chips" ref={chips} role="group" aria-label="Choose your business" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)}>{T.map((x, i) => <button key={x.id} type="button" aria-pressed={i === ti} onClick={() => choose(i)}>{i === ti && <motion.i layoutId="chip" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}<span>{x.name}</span></button>)}</div>
       <div className="stage" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
@@ -103,7 +107,7 @@ function Hero({ shop, wa, pick, setPick, still }) {
         </motion.div>
         <motion.div className="ph" style={{ y: py }} aria-hidden="true"><AnimatePresence initial={false}><motion.img key={t.id + d.key} src={shot(t, d, 'phone')} alt="" width="390" height="3200" initial={{ opacity: 0 }} animate={{ opacity: 1, y: still ? 0 : ['0%', '-46%'] }} exit={{ opacity: 0 }} transition={{ opacity: { duration: 0.6 }, y: { duration: 26, ease: 'linear', delay: 1, repeat: Infinity, repeatType: 'reverse' } }} /></AnimatePresence></motion.div>
       </div>
-      <div className="cap" aria-live="off"><p><b>{d.brand}</b> {d.line}</p><div><a className="go" href={live(t, d)}>Open live demo<Arrow /></a><a className="go" href={wa(`Hello GS Techworks, I want the ${t.name} website, Design ${di + 1} (${d.brand}).`)} target="_blank" rel="noopener">Buy for ₹499<Arrow /></a></div></div>
+      <div className="cap" aria-live="off"><p><b>{d.brand}</b> {d.line}</p><div><a className="go" href={live(t, d)}>Open live demo<Arrow /></a><a className="go" href={wa(`Hello QuickBuild, I want the ${t.name} website, Design ${di + 1} (${d.brand}).`)} target="_blank" rel="noopener">Buy for ₹499<Arrow /></a></div></div>
     </div>
   </section>;
 }
@@ -113,7 +117,7 @@ function Card({ t, d, n, wa }) {
   const go = () => { const im = ref.current?.querySelector('img'); if (im) setRun(Math.max(0, im.offsetHeight - im.parentNode.offsetHeight)); };
   return <motion.article layout ref={ref} className="card" initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.8, ease, layout: { duration: 0.55, ease } }} onMouseEnter={go} onMouseLeave={() => setRun(0)} onFocus={go} onBlur={() => setRun(0)}>
     <a className="pic" href={live(t, d)} aria-label={`Open the live demo of ${d.brand}, ${t.name}`} style={{ background: d.colour }}><img src={shot(t, d, 'long')} alt="" loading="lazy" width="900" height="4200" style={{ transform: `translate3d(0,${-run}px,0)`, transitionDuration: run ? Math.min(9, run / 260) + 's' : '.9s' }} /><span className="open">Open live demo<Arrow /></span></a>
-    <div className="ct"><div><h3>{d.brand}</h3><p>{t.name}, {d.key === 'multi' ? 'multi-page' : 'Design ' + n}</p></div><a className="go" href={wa(`Hello GS Techworks, I want the ${t.name} website, ${d.key === 'multi' ? 'multi-page version' : 'Design ' + n} (${d.brand}).`)} target="_blank" rel="noopener">{d.key === 'multi' ? 'from ₹699' : 'Buy ₹499'}</a></div>
+    <div className="ct"><div><h3>{d.brand}</h3><p>{t.name}, {d.key === 'multi' ? 'multi-page' : 'Design ' + n}</p></div><a className="go" href={wa(`Hello QuickBuild, I want the ${t.name} website, ${d.key === 'multi' ? 'multi-page version' : 'Design ' + n} (${d.brand}).`)} target="_blank" rel="noopener">{d.key === 'multi' ? 'from ₹699' : 'Buy ₹499'}</a></div>
   </motion.article>;
 }
 
@@ -148,12 +152,12 @@ function Prices({ wa, theme }) {
 
 function Product({ wa, still }) {
   const ref = useRef(null), { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] }), s = useSpring(p, { stiffness: 110, damping: 26 });
-  const a = useTransform(s, [0, 0.46], [-26, 0]), b = useTransform(s, [0, 0.46], [62, 0]), la = useTransform(s, [0.2, 0.36], [1, 0]), fin = useTransform(s, [0.38, 0.54], [0, 1]), fy = useTransform(s, [0.38, 0.54], [40, 0]), rot = useTransform(s, [0, 0.46], [-8, 0]);
+  const a = useTransform(s, [0, 0.46], [-20, 0]), b = useTransform(s, [0, 0.46], [66, 0]), la = useTransform(s, [0.2, 0.36], [1, 0]), fin = useTransform(s, [0.38, 0.54], [0, 1]), fy = useTransform(s, [0.38, 0.54], [40, 0]), rot = useTransform(s, [0, 0.46], [-8, 0]);
   const [idea, setIdea] = useState('');
   return <section id="product" className={'prod' + (still ? ' flat' : '')} ref={ref}><div className="hold"><div className="w pg">
-    <div className="lock" aria-hidden="true"><motion.svg viewBox="8 10 48 44" style={still ? {} : { rotate: rot }}><g fill="none" stroke="currentColor" strokeWidth="5.6"><motion.path d={G} style={still ? {} : { x: b }} /><motion.path d={H} className="h2p" style={still ? {} : { x: a }} /></g></motion.svg>{!still && <motion.div className="tags" style={{ opacity: la }}><span>Your idea</span><span>Our build</span></motion.div>}</div>
+    <div className="lock" aria-hidden="true"><motion.svg viewBox={BOX} style={still ? {} : { rotate: rot }}><motion.path fill="currentColor" d={Q} style={still ? {} : { x: b }} /><motion.path fill="currentColor" fillRule="evenodd" d={B} className="h2p" style={still ? {} : { x: a }} /></motion.svg>{!still && <motion.div className="tags" style={{ opacity: la }}><span>Your idea</span><span>Our build</span></motion.div>}</div>
     <motion.div className="ptx" style={still ? {} : { opacity: fin, y: fy }}><h2>Your idea and our implementation. A good fit.</h2><p>You know your customers, the daily mess and the thing that should exist. We bring design, code and the patience to finish. Together that becomes a product people use.</p>
-      <form onSubmit={e => { e.preventDefault(); window.open(wa('Hello GS Techworks, I have a product idea: ' + idea.trim()), '_blank', 'noopener'); }}><label htmlFor="idea">Describe it in one line</label><div className="ask"><input id="idea" value={idea} onChange={e => setIdea(e.target.value)} placeholder="An app that helps my tuition class track fees" required /><button className="btn" type="submit">Get a custom quote<Arrow /></button></div></form></motion.div>
+      <form onSubmit={e => { e.preventDefault(); window.open(wa('Hello QuickBuild, I have a product idea: ' + idea.trim()), '_blank', 'noopener'); }}><label htmlFor="idea">Describe it in one line</label><div className="ask"><input id="idea" value={idea} onChange={e => setIdea(e.target.value)} placeholder="An app that helps my tuition class track fees" required /><button className="btn" type="submit">Get a custom quote<Arrow /></button></div></form></motion.div>
   </div></div></section>;
 }
 
@@ -166,7 +170,7 @@ function Clients({ list = [], wa }) {
     <ul className="cl">{list.map(c => {
       const o = c.showWork === true, site = o && /^https?:\/\//.test(c.link || '') ? c.link : '';
       return <li key={c.name}><Rise className={'ci' + (o && c.image ? ' pic2' : '')}><div className="cn"><h3>{c.name}</h3>{o && c.business && <p className="cb">{c.business}</p>}{o && c.work && <p>{c.work}</p>}{site && <a className="go" href={site} target="_blank" rel="noopener">Visit the website<Arrow /></a>}</div>{o && c.image && <img src={c.image} alt={`Work for ${c.name}`} loading="lazy" />}</Rise></li>;
-    })}<li><Rise><a className="cx" href={wa('Hello GS Techworks, I would like to work with you.')} target="_blank" rel="noopener"><span>Your name next</span><Arrow /></a></Rise></li></ul>
+    })}<li><Rise><a className="cx" href={wa('Hello QuickBuild, I would like to work with you.')} target="_blank" rel="noopener"><span>Your name next</span><Arrow /></a></Rise></li></ul>
   </div></section>;
 }
 
@@ -181,8 +185,8 @@ export default function App({ shop }) {
     <Header shop={shop} wa={wa} theme={theme} flip={flip} />
     <main id="top"><Hero {...{ shop, wa, pick, setPick, still }} />
       <Gallery shop={shop} wa={wa} /><TryIt /><Prices wa={wa} theme={theme} /><Product wa={wa} still={still} /><Stages /><Clients list={shop.clients} wa={wa} /><Faq />
-      <section className="end">{!still && <div aria-hidden="true"><ScrollVelocity texts={['Say hello · ']} velocity={40} className="vel" numCopies={6} /></div>}<div className="w"><h2>Tell us what you do. We will tell you what fits.</h2><Magnet padding={70} magnetStrength={4}><a className="btn big" href={wa('Hello GS Techworks, my business is ')} target="_blank" rel="noopener">Message us on WhatsApp<Arrow /></a></Magnet></div></section></main>
+      <section className="end">{!still && <div aria-hidden="true"><ScrollVelocity texts={['Say hello · ']} velocity={40} className="vel" numCopies={6} /></div>}<div className="w"><h2>Tell us what you do. We will tell you what fits.</h2><Magnet padding={70} magnetStrength={4}><a className="btn big" href={wa('Hello QuickBuild, my business is ')} target="_blank" rel="noopener">Message us on WhatsApp<Arrow /></a></Magnet></div></section></main>
     <footer><nav className="w fl" aria-label="All designs">{shop.pages?.length > 0 && <div className="fg"><h2>Websites by business</h2><ul>{shop.pages.map(p => <li key={p.url}><a href={p.url}>{p.name}</a></li>)}</ul></div>}
       <div className="fd"><h2>All designs</h2><ul>{shop.templates.flatMap(t => t.designs.map(d => <li key={t.id + d.key}><a href={live(t, d)}>{t.name}: {d.brand}</a></li>))}</ul></div></nav>
-      <div className="w"><a className="logo" href="#top"><Mark />GS Techworks</a><p>Business names, prices and reviews inside the designs are samples.</p></div></footer></MotionConfig>;
+      <div className="w"><Logo /><p>Business names, prices and reviews inside the designs are samples.</p></div></footer></MotionConfig>;
 }
