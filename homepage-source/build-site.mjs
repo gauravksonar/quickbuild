@@ -80,6 +80,13 @@ const INNER = {
 for (const { t, d } of all) {
   const dir = demo(t, d), kind = t.name.toLowerCase(), n = d.key === 'd1' ? 'Design 1' : d.key === 'd2' ? 'Design 2' : 'six pages';
   // Copy guard: one squeezed script locked to this address, squeezed styles, no settings file or notes
+  // Online demos use the GS Techworks number, and every message names the template. The templates you sell are not changed.
+  const phone = SHOP.whatsapp.replace(/^91(\d{5})(\d{5})$/, '+91 $1 $2'), sample = d.brand.startsWith('Your Name') ? '' : ` (${d.brand.replace(', six pages', '')})`;
+  const intro = `Hello GS Techworks, I am interested in the ${t.name} website template, ${d.key === 'multi' ? 'multi-page version' : n}${sample}.`;
+  let set = swap(read(dir + 'settings.js'), /"whatsapp": "910000000000"/, `"whatsapp": "${SHOP.whatsapp}"`, dir + 'settings.js');
+  write(dir + 'settings.js', swap(set, /"phone": "\+91 00000 00000"/, `"phone": "${phone}"`, dir + 'settings.js'));
+  let main = swap(read(dir + 'js/main.js'), /'\?text='\+encodeURIComponent\(t\)/, `'?text='+encodeURIComponent(${JSON.stringify(intro)}+(t?'\\n\\nSent from the demo:\\n'+t:''))`, dir + 'js/main.js');
+  write(dir + 'js/main.js', swap(main, /waLink\('Hello '\+S\.name\+', I found your website\.'\)/, "waLink('')", dir + 'js/main.js'));
   const js = ['settings.js', 'js/motion.min.js', 'js/effects.js', 'js/main.js'], code = js.map(f => read(dir + f) + (f.includes('motion') ? '\nwindow.Motion=Motion;' : '')).join('\n;');
   write(dir + 'js/demo.js', '/* Copyright GS Techworks. Demo for viewing only. Third-party licences: LICENSES.txt */\n' + transformSync(guard(url.hostname, BASE, code), { minify: true, legalComments: 'eof', charset: 'utf8' }).code);
   js.forEach(f => rmSync(join(OUT, dir, f)));
